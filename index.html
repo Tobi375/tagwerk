@@ -1,0 +1,1123 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tagwerk">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ECEFEA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1411" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>html{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}body{margin:0;overscroll-behavior-y:none}[hidden]{display:none!important}</style>
+<title>Tagwerk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: phone app — view content on top, sticky 5-tab bar at the thumb; sub-views (editor, ausfüllen, detail) replace the tab content */
+:root {
+  --bg: #ECEFEA;
+  --surface: #F9FAF7;
+  --sunk: #E2E7DF;
+  --line: #CCD4C8;
+  --idle: #B6C0B2;
+  --fg: #141A15;
+  --muted: #56625A;
+  --accent: #2D6A4F;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #D5E5DA;
+  --flame: #B8650F;
+  --danger: #B83A2A;
+  --danger-fg: #FFFFFF;
+  --danger-soft: #F6E1DC;
+  --font-display: "Schibsted Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1411; --surface: #18201B; --sunk: #121915; --line: #2A352E; --idle: #37443B;
+    --fg: #E4EAE5; --muted: #8E9B92; --accent: #7CC4A0; --accent-fg: #0B1A12; --accent-soft: #1C3327;
+    --flame: #F0A04B; --danger: #FF7A66; --danger-fg: #1A0B08; --danger-soft: #3A1D18; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1411; --surface: #18201B; --sunk: #121915; --line: #2A352E; --idle: #37443B;
+  --fg: #E4EAE5; --muted: #8E9B92; --accent: #7CC4A0; --accent-fg: #0B1A12; --accent-soft: #1C3327;
+  --flame: #F0A04B; --danger: #FF7A66; --danger-fg: #1A0B08; --danger-soft: #3A1D18; color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+* { box-sizing: border-box; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app {
+  max-width: 560px; margin: 0 auto; min-height: 100%;
+  display: flex; flex-direction: column; gap: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px 0;
+}
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+.view-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.view { display: flex; flex-direction: column; gap: 14px; padding-bottom: 18px; min-width: 0; }
+
+.page-h { margin: 0; font: 700 28px/1.15 var(--font-display); letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: anywhere; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.group { margin: 6px 0 0; font: 700 17px/1.3 var(--font-display); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sec-head .group { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 16px; color: var(--muted); font-size: 14px; }
+
+/* buttons */
+.btn-big {
+  min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 16px; border-radius: var(--radius); font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.btn-big.primary { border: 0; background: var(--accent); color: var(--accent-fg); }
+.btn-big.ghost { border: 1px solid var(--line); background: var(--surface); }
+.btn-big:disabled { opacity: 0.45; cursor: default; }
+.btn-sec {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px;
+  border: 1px solid var(--line); background: var(--bg); border-radius: 12px; font-size: 15px; font-weight: 600;
+}
+.btn-sec.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn-sec.danger { background: var(--danger); border-color: var(--danger); color: var(--danger-fg); }
+.icon-btn {
+  width: 44px; height: 44px; flex: none; border: 1px solid var(--line); background: var(--bg); border-radius: 12px;
+  color: var(--muted); display: grid; place-items: center;
+}
+.icon-btn:hover, .icon-btn[aria-expanded="true"] { color: var(--danger); border-color: var(--danger); }
+.icon-btn.plain:hover { color: var(--fg); border-color: var(--line); }
+.icon-btn:disabled { opacity: 0.35; cursor: default; }
+.icon-btn.sm { width: 36px; height: 36px; border-radius: 10px; }
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.back-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 8px 8px 8px 0; font-size: 15px; font-weight: 600; color: var(--accent); }
+.row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.row-actions > * { flex: 1 1 auto; }
+
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.pill { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--sunk); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.seg { display: flex; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; min-width: 0; }
+.seg button { flex: 1; min-width: 0; border: 0; background: none; border-radius: 7px; padding: 8px 4px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seg button[aria-checked="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.14); font-weight: 600; }
+
+/* inline confirm */
+.confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px; border-radius: 12px; background: var(--danger-soft); border: 1px solid var(--danger); }
+.confirm p { margin: 0; flex: 1 1 100%; font-weight: 600; font-size: 14px; }
+.confirm .btn-sec { flex: 1; }
+.confirm.calm { background: var(--accent-soft); border-color: var(--accent); }
+
+/* forms */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.lbl { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.txt { width: 100%; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 16px; }
+.txt.big { font-weight: 600; font-size: 17px; }
+textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: vertical; line-height: 1.45; }
+.err { margin: 0; color: var(--danger); font-size: 13px; font-weight: 600; }
+.notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--accent-soft); font-size: 14px; }
+.notice .ico { color: var(--accent); margin-top: 1px; }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.stepper button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 20px; }
+.stepper output { min-width: 56px; text-align: center; font: 700 20px var(--font-display); font-variant-numeric: tabular-nums; }
+.opt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; }
+.daypick { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.daypick button { height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; font-size: 14px; }
+.daypick button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+/* journal: template cards */
+.cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.tcard { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 14px 14px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.tc-top { display: flex; align-items: flex-start; gap: 10px; }
+.tc-top > div { flex: 1; min-width: 0; }
+.tc-name { font: 700 20px/1.25 var(--font-display); overflow-wrap: anywhere; }
+.tc-meta { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qlist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.qlist li { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.qlist li span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.tbadge { flex: none; width: 64px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+
+/* journal: entries */
+.daygroup { display: flex; flex-direction: column; gap: 6px; }
+.dg-h { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 6px 2px 0; }
+.erow {
+  width: 100%; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px;
+  padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center;
+}
+.erow .en { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.erow .et { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.erow .ep { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; min-width: 0; }
+.erow .ex { font-size: 13px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* fill */
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.qcard .q { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.qcard .qn { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.scale button { height: 44px; padding: 0; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+.scale button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.scale-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.switch-row { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-weight: 600; }
+.switch {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none; cursor: pointer;
+  width: 32px; height: 32px; border-radius: 9px; border: 2px solid var(--idle); background: var(--surface);
+  display: grid; place-items: center; transition: background-color 120ms, border-color 120ms;
+}
+.switch::after {
+  content: ""; width: 8px; height: 15px; margin-top: -4px;
+  border: solid var(--accent-fg); border-width: 0 3px 3px 0;
+  transform: rotate(45deg) scale(0); transition: transform 120ms;
+}
+.switch:checked { background: var(--accent); border-color: var(--accent); }
+.switch:checked::after { transform: rotate(45deg) scale(1); }
+
+/* entry detail */
+.answers { display: flex; flex-direction: column; gap: 10px; }
+.ans { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.ans .aq { font-size: 13px; color: var(--muted); font-weight: 600; overflow-wrap: anywhere; }
+.ans .at { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.meter { display: flex; align-items: center; gap: 10px; }
+.meter b { font: 700 24px var(--font-display); font-variant-numeric: tabular-nums; min-width: 2ch; }
+.meter .cells { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.meter .cells i { height: 8px; border-radius: 3px; background: var(--sunk); }
+.meter .cells i.on { background: var(--accent); }
+.yn { align-self: flex-start; font-weight: 600; font-size: 14px; padding: 3px 10px; border-radius: 999px; background: var(--sunk); }
+.yn.yes { background: var(--accent-soft); color: var(--accent); }
+
+/* editor */
+.blocks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.blk { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.blk-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.idx { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--sunk); display: grid; place-items: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.blk-bot { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.blk-bot .seg { flex: 1; }
+.add-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.add-row .btn-sec { padding: 0 8px; font-size: 14px; }
+
+/* habits */
+.weeknav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.weeknav .wk { font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+.weeknav .wk small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.hcard { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.hcard.is-fin { opacity: 0.85; }
+.hc-top { display: flex; align-items: flex-start; gap: 10px; }
+.hc-top > div { flex: 1; min-width: 0; }
+.hc-name { font: 700 19px/1.25 var(--font-display); overflow-wrap: anywhere; }
+.hc-meta { font-size: 14px; color: var(--muted); }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.day {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 7px; min-width: 0;
+  border-radius: 10px; border: 1px solid transparent; background: none; font-size: 11px; font-weight: 600; color: var(--muted);
+}
+.day b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: var(--fg); font-variant-numeric: tabular-nums; }
+.day.is-open b { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.day.is-free b { box-shadow: inset 0 0 0 1.5px var(--line); }
+.day.is-done b { background: var(--accent); color: var(--accent-fg); }
+.day.is-missed b { box-shadow: inset 0 0 0 2px var(--danger); color: var(--danger); }
+.legend { display: flex; gap: 6px 16px; flex-wrap: wrap; justify-content: center; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; }
+.legend .lg-done { background: var(--accent); }
+.legend .lg-open { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.legend .lg-miss { box-shadow: inset 0 0 0 2px var(--danger); }
+.hc-btns { display: flex; gap: 8px; flex: none; }
+.day.is-today { border-color: var(--line); background: var(--bg); }
+.day:disabled { cursor: default; opacity: 0.4; }
+.day.is-done:disabled { opacity: 0.7; }
+.hc-stats { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hc-stats b { color: var(--fg); }
+.streak { display: inline-flex; align-items: center; gap: 4px; color: var(--flame); font-weight: 600; }
+.streak .ico { width: 17px; height: 17px; }
+.streak.zero { color: var(--muted); font-weight: 500; }
+
+/* start */
+.hello { display: flex; flex-direction: column; gap: 2px; }
+.banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--accent); font-size: 14px; }
+.banner span { flex: 1 1 14em; }
+.banner .btn-sec { min-height: 38px; font-size: 14px; }
+.hrow { display: flex; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); min-width: 0; }
+.hrow:first-of-type { border-top: 0; padding-top: 0; }
+.hrow > div { flex: 1; min-width: 0; }
+.hrow .hn { font-weight: 600; overflow-wrap: anywhere; }
+.hrow .hs { font-size: 13px; color: var(--muted); }
+.tick { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 2px solid var(--accent); background: none; color: transparent; display: grid; place-items: center; }
+.tick .ico { width: 22px; height: 22px; stroke-width: 2.4; }
+.tick[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.quick { display: flex; flex-direction: column; gap: 8px; }
+.quick .btn-sec { justify-content: space-between; width: 100%; min-width: 0; }
+.quick .btn-sec span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sumline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sum { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.sum b { display: block; font: 700 22px var(--font-display); font-variant-numeric: tabular-nums; }
+.sum span { font-size: 12px; color: var(--muted); }
+
+/* stats */
+.chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cc-q { font-weight: 600; overflow-wrap: anywhere; }
+.cc-sub { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chart { min-height: 150px; width: 100%; }
+.chart svg { display: block; }
+.c-grid { stroke: var(--line); stroke-width: 1; }
+.c-lab { fill: var(--muted); font: 500 11px var(--font-body); }
+.c-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.c-area { fill: var(--accent); opacity: 0.12; }
+.c-dot { fill: var(--surface); stroke: var(--accent); stroke-width: 1.8; }
+.c-end { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.c-avg { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.qrow { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.qrow:first-of-type { border-top: 0; padding-top: 0; }
+.qr-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.qr-top span:first-child { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.qr-top b { font: 700 18px var(--font-display); font-variant-numeric: tabular-nums; }
+.qbar { height: 10px; border-radius: 5px; background: var(--sunk); overflow: hidden; }
+.qbar i { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
+.qr-sub { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* settings */
+.set-row { display: flex; flex-direction: column; gap: 8px; }
+.set-row + .set-row { padding-top: 12px; border-top: 1px solid var(--line); }
+.set-row p { margin: 0; font-size: 14px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.kv span:nth-child(odd) { color: var(--muted); }
+
+/* tab bar + toast */
+.tabbar {
+  position: sticky; bottom: 0; z-index: 5;
+  margin-inline: -10px; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--bg); border-top: 1px solid var(--line);
+}
+.tabbar a {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-width: 0;
+  color: var(--muted); text-decoration: none; font-size: 10.5px; font-weight: 600; border-radius: 10px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tabbar a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tabbar .ico { width: 23px; height: 23px; }
+.tabbar a[aria-current="page"] { color: var(--accent); }
+.toast {
+  position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  z-index: 20; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 999px;
+  background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgb(0 0 0 / 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch, .switch::after { transition: none; }
+}
+</style>
+
+</head><body>
+<div class="app">
+  <header class="top">
+    <span class="brand">Tagwerk</span>
+    <span class="view-title" id="viewTitle">Start</span>
+  </header>
+  <main id="main"></main>
+  <nav class="tabbar" aria-label="Menü">
+    <a href="#start" data-view="start">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Start</span>
+    </a>
+    <a href="#journal" data-view="journal">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18"/><path d="M9.5 8h5M9.5 12h5"/></svg><span>Journal</span>
+    </a>
+    <a href="#habits" data-view="habits">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg><span>Habits</span>
+    </a>
+    <a href="#statistiken" data-view="statistiken">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M4 15l5-5 4 3 7-7"/></svg><span>Statistiken</span>
+    </a>
+    <a href="#einstellungen" data-view="einstellungen">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Einstellungen</span>
+    </a>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+  "use strict";
+  const KEY = "tagwerk.app.v1";
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const uid = () => { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); } };
+
+  // ---------- dates (local calendar days as YYYY-MM-DD) ----------
+  const pad = (n) => String(n).padStart(2, "0");
+  const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const dateOf = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+  const addDays = (k, n) => { const d = dateOf(k); d.setDate(d.getDate() + n); return keyOf(d); };
+  const todayKey = () => keyOf(new Date());
+  const isoDow = (k) => { const w = dateOf(k).getDay(); return w === 0 ? 7 : w; };
+  const weekStart = (k) => addDays(k, 1 - isoDow(k));
+  const daysBetween = (a, b) => Math.round((dateOf(b) - dateOf(a)) / 864e5);
+  const isoWeek = (k) => {
+    const d = dateOf(k); d.setDate(d.getDate() + 4 - (d.getDay() || 7));
+    const y0 = new Date(d.getFullYear(), 0, 1, 12);
+    return Math.ceil(((d - y0) / 864e5 + 1) / 7);
+  };
+  const DOW = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  const F_LONG = new Intl.DateTimeFormat("de-DE", { weekday: "long" });
+  const F_DM = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long" });
+  const F_SHORT = new Intl.DateTimeFormat("de-DE", { weekday: "short", day: "numeric", month: "short" });
+  const F_DS = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "short" });
+  const F_FULL = new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const fmtTime = (ts) => { const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const dayLabel = (k) => {
+    const t = todayKey();
+    if (k === t) return "Heute";
+    if (k === addDays(t, -1)) return "Gestern";
+    return F_SHORT.format(dateOf(k));
+  };
+  const num = (v) => String(Math.round(v * 10) / 10).replace(".", ",");
+
+  // ---------- storage ----------
+  let storageOk = true;
+  let db;
+  function blank() { return { templates: [], entries: [], habits: [], settings: { theme: "system" } }; }
+  function normalize(d) {
+    const b = blank();
+    if (!d || typeof d !== "object") return b;
+    b.templates = Array.isArray(d.templates) ? d.templates : [];
+    b.entries = Array.isArray(d.entries) ? d.entries : [];
+    b.habits = Array.isArray(d.habits) ? d.habits.map((h) => ({ ...h, log: h.log || {} })) : [];
+    b.settings = { ...b.settings, ...(d.settings || {}) };
+    return b;
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) return normalize(JSON.parse(raw));
+    } catch (e) { storageOk = false; }
+    return blank();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); storageOk = true; }
+    catch (e) { storageOk = false; }
+  }
+
+  // ---------- example data ----------
+  function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function addExamples(d) {
+    const r = rng(46);
+    const t = todayKey();
+    const clamp = (v) => Math.max(1, Math.min(10, Math.round(v)));
+    const at = (k, h, m) => { const x = dateOf(k); x.setHours(h, m, 0, 0); return x.getTime(); };
+    const A = { id: uid(), ex: true, name: "Abendreflexion", createdAt: at(addDays(t, -24), 20, 0), blocks: [
+      { id: uid(), q: "Wie war deine Stimmung heute?", type: "scale" },
+      { id: uid(), q: "Wie viel Energie hattest du?", type: "scale" },
+      { id: uid(), q: "Was lief heute gut?", type: "text" },
+      { id: uid(), q: "Warst du draußen unterwegs?", type: "check" } ] };
+    const B = { id: uid(), ex: true, name: "Morgenseiten", createdAt: at(addDays(t, -24), 20, 5), blocks: [
+      { id: uid(), q: "Wie gut hast du geschlafen?", type: "scale" },
+      { id: uid(), q: "Worauf willst du dich heute konzentrieren?", type: "text" } ] };
+    const good = ["Seminar-Vortrag lief besser als gedacht.", "Lange mit Lena telefoniert.", "Endlich die Messreihe fertig ausgewertet.", "Früh aufgestanden und den Vormittag gut genutzt.", "Abends gekocht statt bestellt.", "Im Lernwiki zwei Kapitel geschafft.", "Spaziergang an der Isar in der Mittagspause.", "Mit der Lerngruppe die Altklausur durchgerechnet.", "Ruhiger Abend, früh im Bett.", "Bug im C-Programm gefunden."];
+    const focus = ["Kapitel 4 der Vorlesung nacharbeiten.", "Messplan finalisieren.", "Nur eine Sache: die Hausübung.", "Pausen wirklich machen.", "Mails am Stück abarbeiten, nicht nebenbei."];
+    const mk = (tpl, k, h, m, vals) => ({ id: uid(), ex: true, templateId: tpl.id, templateName: tpl.name, ts: at(k, h, m),
+      items: tpl.blocks.map((b, i) => ({ blockId: b.id, q: b.q, type: b.type, value: vals[i] })) });
+    for (let i = 21; i >= 1; i--) {
+      const k = addDays(t, -i);
+      const wave = Math.sin(i / 3.2) * 1.6 + (i < 8 ? 0.8 : 0);
+      if (r() > 0.18) {
+        const mood = clamp(6 + wave + (r() * 2 - 1));
+        const energy = clamp(mood - 1 + (r() * 3 - 1.5));
+        d.entries.push(mk(A, k, 21, Math.floor(r() * 50), [mood, energy, good[Math.floor(r() * good.length)], r() > 0.4]));
+      }
+      if (r() > 0.55) {
+        d.entries.push(mk(B, k, 7, 5 + Math.floor(r() * 40), [clamp(6.5 + wave * 0.7 + (r() * 3 - 1.5)), focus[Math.floor(r() * focus.length)]]));
+      }
+    }
+    d.templates.push(A, B);
+    const H1 = { id: uid(), ex: true, name: "20 Minuten lesen", createdAt: at(addDays(t, -24), 20, 0), start: addDays(t, -24), duration: null, freq: { kind: "days", days: [1, 3, 5, 7] }, log: {} };
+    const H2 = { id: uid(), ex: true, name: "Laufen", createdAt: at(addDays(t, -24), 20, 0), start: addDays(t, -24), duration: null, freq: { kind: "weekly", times: 3 }, log: {} };
+    const H3 = { id: uid(), ex: true, name: "Kein Handy nach 22 Uhr", createdAt: at(addDays(t, -11), 20, 0), start: addDays(t, -11), duration: 30, freq: { kind: "days", days: [1, 2, 3, 4, 5, 6, 7] }, log: {} };
+    for (let i = 24; i >= 1; i--) {
+      const k = addDays(t, -i);
+      if (sched(H1, k) && r() > 0.2) H1.log[k] = true;
+      if ([1, 3, 6].includes(isoDow(k)) && r() > 0.15) H2.log[k] = true;
+      if (sched(H3, k) && r() > 0.22) H3.log[k] = true;
+    }
+    d.habits.push(H1, H2, H3);
+  }
+  const hasExamples = () => db.templates.some((x) => x.ex) || db.entries.some((x) => x.ex) || db.habits.some((x) => x.ex);
+  function removeExamples() {
+    db.templates = db.templates.filter((x) => !x.ex);
+    db.entries = db.entries.filter((x) => !x.ex);
+    db.habits = db.habits.filter((x) => !x.ex);
+  }
+
+  // ---------- habit rules (V1: bewusst minimal) ----------
+  const hEnd = (h) => (h.duration ? addDays(h.start, h.duration - 1) : null);
+  const active = (h, k) => k >= h.start && (!h.duration || k <= hEnd(h));
+  const sched = (h, k) => active(h, k) && (h.freq.kind !== "days" || h.freq.days.includes(isoDow(k)));
+  const isDone = (h, k) => !!h.log[k];
+  const finished = (h) => !!h.duration && hEnd(h) < todayKey();
+  const refDay = (h) => (finished(h) ? hEnd(h) : todayKey());
+  function weekCount(h, ws) { let n = 0; for (let i = 0; i < 7; i++) { const k = addDays(ws, i); if (active(h, k) && isDone(h, k)) n++; } return n; }
+  function weekExpected(h, ws) { let a = 0; for (let i = 0; i < 7; i++) if (active(h, addDays(ws, i))) a++; return Math.min(h.freq.times, a); }
+  function streak(h) {
+    const t = todayKey(), ref = refDay(h);
+    let n = 0;
+    if (h.freq.kind === "days") {
+      // aufeinanderfolgende geplante Tage; ein heute noch offener Tag bricht die Serie nicht
+      for (let k = ref, i = 0; k >= h.start && i < 4000; k = addDays(k, -1), i++) {
+        if (!sched(h, k)) continue;
+        if (isDone(h, k)) n++; else if (k === t) continue; else break;
+      }
+      return { n, unit: n === 1 ? "Tag" : "Tage" };
+    }
+    const first = weekStart(h.start), cur = weekStart(t);
+    for (let ws = weekStart(ref), i = 0; ws >= first && i < 600; ws = addDays(ws, -7), i++) {
+      const exp = weekExpected(h, ws);
+      if (exp === 0) break;
+      if (weekCount(h, ws) >= exp) n++; else if (ws === cur && !finished(h)) continue; else break;
+    }
+    return { n, unit: n === 1 ? "Woche" : "Wochen" };
+  }
+  function quote(h) {
+    const t = todayKey(), ref = refDay(h);
+    let d = 0, due = 0;
+    if (h.freq.kind === "days") {
+      for (let k = h.start; k <= ref; k = addDays(k, 1)) {
+        if (!sched(h, k)) continue;
+        if (k === t && !isDone(h, k)) continue;
+        due++; if (isDone(h, k)) d++;
+      }
+    } else {
+      const cur = weekStart(t);
+      for (let ws = weekStart(h.start); ws <= weekStart(ref); ws = addDays(ws, 7)) {
+        const exp = weekExpected(h, ws), c = Math.min(weekCount(h, ws), exp);
+        if (ws === cur && !finished(h) && c < exp) continue; // laufende Woche zählt erst, wenn erfüllt
+        due += exp; d += c;
+      }
+    }
+    return { d, due, pct: due ? Math.round((d / due) * 100) : null };
+  }
+  const freqText = (h) => h.freq.kind === "weekly" ? `${h.freq.times}× pro Woche`
+    : h.freq.days.length === 7 ? "Täglich" : h.freq.days.slice().sort().map((x) => DOW[x - 1]).join(", ");
+  function periodText(h) {
+    if (!h.duration) return `seit ${F_DS.format(dateOf(h.start))}`;
+    if (finished(h)) return `${h.duration} Tage · abgeschlossen`;
+    return `Tag ${daysBetween(h.start, todayKey()) + 1} von ${h.duration}`;
+  }
+  const dueToday = (h) => {
+    const t = todayKey();
+    if (finished(h) || !active(h, t)) return false;
+    if (h.freq.kind === "days") return sched(h, t);
+    return weekCount(h, weekStart(t)) < h.freq.times || isDone(h, t);
+  };
+  function toggleDay(h, k) {
+    if (k > todayKey() || !active(h, k)) return;
+    if (h.freq.kind === "days" && !sched(h, k)) return;
+    if (h.log[k]) delete h.log[k]; else h.log[k] = true;
+    save();
+  }
+
+  // ---------- UI state ----------
+  const TYPES = { scale: "Skala", text: "Text", check: "Checkbox" };
+  const TYPE_LONG = { scale: "Skala 1–10", text: "Textfeld", check: "Checkbox" };
+  const VIEWS = ["start", "journal", "habits", "statistiken", "einstellungen"];
+  const TITLES = { start: "Start", journal: "Journal", habits: "Habits", statistiken: "Statistiken", einstellungen: "Einstellungen" };
+  const ui = {
+    tab: "start",
+    journal: { view: "list", entryId: null, filter: "all" },
+    draft: null, editor: null, edErr: "", fillErr: "",
+    habits: { view: "list", week: 0 }, hform: null, hErr: "",
+    stats: { range: "30", tpl: "all" },
+    confirm: null,
+  };
+  const hostTheme = root.getAttribute("data-theme");
+  function applyTheme() {
+    const t = db.settings.theme;
+    if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    else if (hostTheme) root.setAttribute("data-theme", hostTheme);
+    else root.removeAttribute("data-theme");
+  }
+  let toastTimer;
+  function toast(msg) {
+    const el = $("toast"); el.textContent = msg; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+  }
+
+  // ---------- icons ----------
+  const I = {
+    trash: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+    edit: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+    back: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+    next: '<svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+    plus: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    up: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',
+    down: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+    x: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    check: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    lock: '<svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    flame: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.2 0-3.4-2.4-5.4-3.6-7.8-.6 1.8-1.6 2.8-2.6 3.2C12.6 7 11.4 4.5 9 3c.2 3.2-3.5 5.6-3.5 11.1C5.5 18.2 8.1 21 12 21z"/></svg>',
+  };
+  const streakHtml = (h) => { const s = streak(h); return `<span class="streak${s.n ? "" : " zero"}">${I.flame}${s.n} ${s.unit}</span>`; };
+  const confirmBox = (key, text, okAct, okLabel, id, calm) => ui.confirm === key ? `
+    <div class="confirm${calm ? " calm" : ""}" role="alert"><p>${text}</p>
+      <button class="btn-sec" data-act="confirm-cancel">Abbrechen</button>
+      <button class="btn-sec ${calm ? "primary" : "danger"}" data-act="${okAct}"${id ? ` data-id="${esc(id)}"` : ""}>${okLabel}</button>
+    </div>` : "";
+
+  // ---------- START ----------
+  function vStart() {
+    const t = todayKey();
+    const due = db.habits.filter(dueToday);
+    const doneN = due.filter((h) => isDone(h, t)).length;
+    const recent = db.entries.slice().sort((a, b) => b.ts - a.ts).slice(0, 3);
+    const ws = weekStart(t);
+    const wkEntries = db.entries.filter((e) => keyOf(new Date(e.ts)) >= ws).length;
+    let wkTicks = 0;
+    db.habits.forEach((h) => { for (let i = 0; i < 7; i++) if (isDone(h, addDays(ws, i))) wkTicks++; });
+    const longest = db.habits.filter((h) => !finished(h)).reduce((m, h) => { const s = streak(h); return s.n > m.n ? { ...s, name: h.name } : m; }, { n: 0 });
+    return `<section class="view">
+      <div class="hello"><p class="eyebrow">${esc(F_LONG.format(dateOf(t)))}</p><h1 class="page-h">${esc(F_DM.format(dateOf(t)))}</h1></div>
+      ${hasExamples() ? `<div class="banner"><span>Du siehst Beispieldaten, damit du die App ausprobieren kannst.</span><button class="btn-sec" data-act="remove-examples">Beispiele entfernen</button></div>` : ""}
+      <div class="panel">
+        <div class="sec-head"><h2 class="group">Heute abhaken</h2>${due.length ? `<span class="muted small">${doneN} von ${due.length}</span>` : ""}</div>
+        ${due.length ? due.map((h) => `<div class="hrow">
+            <button class="tick" data-act="toggle-day" data-id="${h.id}" data-day="${t}" aria-pressed="${isDone(h, t)}" aria-label="${esc(h.name)} heute erledigt">${I.check}</button>
+            <div><div class="hn">${esc(h.name)}</div><div class="hs">${esc(freqText(h))}${h.freq.kind === "weekly" ? ` · diese Woche ${weekCount(h, ws)}/${h.freq.times}` : ""}</div></div>
+            ${streakHtml(h)}
+          </div>`).join("")
+        : `<p class="muted small" style="margin:0">Heute ist kein Habit fällig.${db.habits.length ? "" : " Lege im Tab Habits dein erstes an."}</p>`}
+      </div>
+      <div class="panel">
+        <h2 class="group" style="margin:0">Eintrag schreiben</h2>
+        ${db.templates.length ? `<div class="quick">${db.templates.map((tp) => `<button class="btn-sec" data-act="fill" data-id="${tp.id}"><span>${esc(tp.name)}</span>${I.next}</button>`).join("")}</div>`
+        : `<p class="muted small" style="margin:0">Noch keine Vorlage. Lege im Tab Journal eine an.</p>`}
+      </div>
+      <div class="sumline">
+        <div class="sum"><b>${wkEntries}</b><span>Einträge diese Woche</span></div>
+        <div class="sum"><b>${wkTicks}</b><span>Habits abgehakt</span></div>
+        <div class="sum"><b>${longest.n}</b><span>${longest.n ? `${esc(longest.unit)} längste Serie` : "längste Serie"}</span></div>
+      </div>
+      ${recent.length ? `<div class="daygroup"><h2 class="group">Zuletzt</h2>${recent.map(entryRow).join("")}</div>` : ""}
+    </section>`;
+  }
+
+  // ---------- JOURNAL ----------
+  function entryRow(e) {
+    const k = keyOf(new Date(e.ts));
+    const scales = e.items.filter((x) => x.type === "scale" && x.value != null).slice(0, 4);
+    const text = e.items.find((x) => x.type === "text" && x.value);
+    return `<button class="erow" data-act="open-entry" data-id="${e.id}">
+      <span class="en">${esc(e.templateName)}</span><span class="et">${esc(dayLabel(k))} · ${fmtTime(e.ts)}</span>
+      <span class="ep">${scales.map((s) => `<span class="pill" title="${esc(s.q)}">${s.value}</span>`).join("")}<span class="ex">${text ? esc(text.value) : ""}</span></span>
+    </button>`;
+  }
+  function vJournal() {
+    const j = ui.journal;
+    if (j.view === "editor" && ui.editor) return vEditor();
+    if (j.view === "fill" && ui.draft) return vFill();
+    if (j.view === "entry") { const e = db.entries.find((x) => x.id === j.entryId); if (e) return vEntry(e); }
+    j.view = "list";
+    const counts = {};
+    db.entries.forEach((e) => { counts[e.templateId] = (counts[e.templateId] || 0) + 1; });
+    const tplCards = db.templates.map((tp) => `<li class="tcard">
+        <div class="tc-top"><div><div class="tc-name">${esc(tp.name)}</div>
+          <div class="tc-meta">${tp.blocks.length} ${tp.blocks.length === 1 ? "Baustein" : "Bausteine"} · ${counts[tp.id] || 0} ${counts[tp.id] === 1 ? "Eintrag" : "Einträge"}</div></div>
+          <button class="icon-btn" data-act="ask" data-key="tpl:${tp.id}" aria-expanded="${ui.confirm === "tpl:" + tp.id}" aria-label="Vorlage ${esc(tp.name)} löschen">${I.trash}</button></div>
+        <ul class="qlist">${tp.blocks.map((b) => `<li><span class="tbadge">${TYPES[b.type]}</span><span>${esc(b.q)}</span></li>`).join("")}</ul>
+        <button class="btn-sec primary" data-act="fill" data-id="${tp.id}">Ausfüllen</button>
+        ${confirmBox("tpl:" + tp.id, "Vorlage löschen? Bereits geschriebene Einträge bleiben erhalten.", "del-tpl", "Löschen", tp.id)}
+      </li>`).join("");
+
+    const tplsInEntries = [];
+    db.entries.forEach((e) => { if (!tplsInEntries.some((x) => x.id === e.templateId)) tplsInEntries.push({ id: e.templateId, name: e.templateName }); });
+    if (j.filter !== "all" && !tplsInEntries.some((x) => x.id === j.filter)) j.filter = "all";
+    const list = db.entries.filter((e) => j.filter === "all" || e.templateId === j.filter).sort((a, b) => b.ts - a.ts);
+    const groups = [];
+    list.forEach((e) => { const k = keyOf(new Date(e.ts)); const g = groups[groups.length - 1]; if (g && g.k === k) g.items.push(e); else groups.push({ k, items: [e] }); });
+
+    return `<section class="view">
+      <button class="btn-big primary" data-act="new-template">${I.plus}Neue Vorlage</button>
+      <h2 class="group">Vorlagen</h2>
+      ${db.templates.length ? `<ul class="cards">${tplCards}</ul>` : `<div class="empty">Eine Vorlage ist eine Liste von Fragen. Jede Frage wird als Skala 1–10, Textfeld oder Checkbox beantwortet. Lege oben deine erste an.</div>`}
+      <h2 class="group">Einträge</h2>
+      ${tplsInEntries.length > 1 ? `<div class="chips" role="group" aria-label="Nach Vorlage filtern">
+        <button class="chip" data-act="filter" data-id="all" aria-pressed="${j.filter === "all"}">Alle</button>
+        ${tplsInEntries.map((x) => `<button class="chip" data-act="filter" data-id="${x.id}" aria-pressed="${j.filter === x.id}">${esc(x.name)}</button>`).join("")}
+      </div>` : ""}
+      ${groups.length ? groups.map((g) => `<div class="daygroup"><div class="dg-h">${esc(dayLabel(g.k))}</div>${g.items.map(entryRow).join("")}</div>`).join("")
+      : `<div class="empty">Noch keine Einträge. Wähle eine Vorlage und tippe auf Ausfüllen.</div>`}
+    </section>`;
+  }
+
+  function vEntry(e) {
+    const d = new Date(e.ts);
+    return `<section class="view">
+      <button class="back-btn" data-act="to-list">${I.back}Journal</button>
+      <div><p class="eyebrow">${esc(F_FULL.format(d))} · ${fmtTime(e.ts)}</p><h1 class="page-h">${esc(e.templateName)}</h1></div>
+      <div class="answers">${e.items.map((it) => {
+        let a;
+        if (it.type === "scale") a = it.value == null ? `<p class="at muted">Nicht beantwortet</p>`
+          : `<div class="meter"><b>${it.value}</b><span class="cells">${Array.from({ length: 10 }, (_, i) => `<i class="${i < it.value ? "on" : ""}"></i>`).join("")}</span></div>`;
+        else if (it.type === "text") a = it.value ? `<p class="at">${esc(it.value)}</p>` : `<p class="at muted">Nicht beantwortet</p>`;
+        else a = `<span class="yn${it.value ? " yes" : ""}">${it.value ? "Ja" : "Nein"}</span>`;
+        return `<div class="ans"><span class="aq">${esc(it.q)}</span>${a}</div>`;
+      }).join("")}</div>
+      ${ui.confirm === "entry:" + e.id ? confirmBox("entry:" + e.id, "Diesen Eintrag endgültig löschen?", "del-entry", "Löschen", e.id)
+        : `<button class="btn-sec" data-act="ask" data-key="entry:${e.id}">${I.trash}Eintrag löschen</button>`}
+    </section>`;
+  }
+
+  function vFill() {
+    const dr = ui.draft;
+    const tp = db.templates.find((x) => x.id === dr.tplId);
+    if (!tp) { ui.draft = null; ui.journal.view = "list"; return vJournal(); }
+    return `<section class="view">
+      <button class="back-btn" data-act="leave-fill">${I.back}Journal</button>
+      ${confirmBox("leave-fill", "Entwurf verwerfen? Deine Antworten gehen verloren.", "discard-draft", "Verwerfen")}
+      <div><p class="eyebrow">Neuer Eintrag · ${esc(dayLabel(todayKey()))}</p><h1 class="page-h">${esc(tp.name)}</h1></div>
+      ${tp.blocks.map((b, i) => {
+        const v = dr.answers[b.id];
+        let ctl;
+        if (b.type === "scale") ctl = `<div class="scale" role="group" aria-label="${esc(b.q)}">${Array.from({ length: 10 }, (_, n) => `<button data-act="scale" data-id="${b.id}" data-v="${n + 1}" aria-pressed="${v === n + 1}">${n + 1}</button>`).join("")}</div>
+          <div class="scale-ends"><span>1 · sehr wenig</span><span>sehr viel · 10</span></div>`;
+        else if (b.type === "text") ctl = `<textarea class="txt" id="a-${b.id}" data-bind="answer" data-id="${b.id}" rows="3" placeholder="Schreib, was dir einfällt">${esc(v || "")}</textarea>`;
+        else ctl = `<label class="switch-row" for="a-${b.id}"><input type="checkbox" class="switch" id="a-${b.id}" data-bind="answer-check" data-id="${b.id}"${v ? " checked" : ""}><span>${v ? "Ja" : "Nein"}</span></label>`;
+        return `<div class="qcard"><div class="q"><span class="qn">${i + 1}.</span>${esc(b.q)}</div>${ctl}</div>`;
+      }).join("")}
+      ${ui.fillErr ? `<p class="err">${esc(ui.fillErr)}</p>` : ""}
+      <button class="btn-big primary" data-act="save-entry">${I.check}Eintrag speichern</button>
+    </section>`;
+  }
+
+  function vEditor() {
+    const ed = ui.editor;
+    const n = ed.blocks.length;
+    return `<section class="view">
+      <button class="back-btn" data-act="leave-editor">${I.back}Journal</button>
+      ${confirmBox("leave-editor", "Vorlage verwerfen? Deine Eingaben gehen verloren.", "discard-editor", "Verwerfen")}
+      <h1 class="page-h">Neue Vorlage</h1>
+      <div class="notice">${I.lock}<span>In dieser Version lässt sich eine Vorlage nach dem Speichern nicht mehr ändern. Prüfe Fragen, Antworttypen und Reihenfolge, bevor du speicherst.</span></div>
+      <div class="field"><label class="lbl" for="tpl-name">Name</label>
+        <input class="txt big" id="tpl-name" data-bind="tpl-name" value="${esc(ed.name)}" placeholder="z. B. Abendreflexion" maxlength="60" autocomplete="off"></div>
+      <div class="sec-head"><h2 class="group">Bausteine</h2><span class="muted small">${n}</span></div>
+      ${n ? `<ol class="blocks">${ed.blocks.map((b, i) => `<li class="blk">
+          <div class="blk-top"><span class="idx">${i + 1}</span>
+            <input class="txt" id="q-${b.id}" data-bind="q" data-id="${b.id}" value="${esc(b.q)}" placeholder="Frage eingeben" maxlength="140" autocomplete="off"></div>
+          <div class="blk-bot">
+            <div class="seg" role="radiogroup" aria-label="Antworttyp">${Object.keys(TYPES).map((ty) => `<button role="radio" aria-checked="${b.type === ty}" data-act="blk-type" data-id="${b.id}" data-v="${ty}">${TYPES[ty]}</button>`).join("")}</div>
+            <button class="icon-btn sm plain" data-act="blk-move" data-id="${b.id}" data-d="-1" aria-label="Nach oben"${i === 0 ? " disabled" : ""}>${I.up}</button>
+            <button class="icon-btn sm plain" data-act="blk-move" data-id="${b.id}" data-d="1" aria-label="Nach unten"${i === n - 1 ? " disabled" : ""}>${I.down}</button>
+            <button class="icon-btn sm" data-act="blk-del" data-id="${b.id}" aria-label="Baustein entfernen">${I.x}</button>
+          </div></li>`).join("")}</ol>` : `<div class="empty">Füge unten den ersten Baustein hinzu.</div>`}
+      <div class="field"><span class="lbl">Baustein hinzufügen</span>
+        <div class="add-row">${Object.keys(TYPES).map((ty) => `<button class="btn-sec" data-act="add-block" data-v="${ty}">${I.plus}${TYPES[ty]}</button>`).join("")}</div></div>
+      ${ui.edErr ? `<p class="err">${esc(ui.edErr)}</p>` : ""}
+      ${ui.confirm === "save-tpl" ? confirmBox("save-tpl", `„${esc(ed.name.trim())}“ mit ${n} ${n === 1 ? "Baustein" : "Bausteinen"} fest speichern? Danach sind keine Änderungen mehr möglich.`, "save-tpl-final", "Fest speichern", null, true)
+        : `<button class="btn-big primary" data-act="save-tpl">Vorlage speichern</button>`}
+    </section>`;
+  }
+
+  // ---------- HABITS ----------
+  function vHabits() {
+    if (ui.habits.view === "form" && ui.hform) return vHabitForm();
+    ui.habits.view = "list";
+    const t = todayKey();
+    const ws = addDays(weekStart(t), 7 * ui.habits.week);
+    const earliest = db.habits.reduce((m, h) => (h.start < m ? h.start : m), t);
+    const canBack = ws > weekStart(earliest);
+    const run = db.habits.filter((h) => !finished(h));
+    const fin = db.habits.filter(finished);
+    const card = (h) => {
+      const q = quote(h);
+      const cells = Array.from({ length: 7 }, (_, i) => {
+        const k = addDays(ws, i);
+        const can = k <= t && active(h, k) && (h.freq.kind === "weekly" || sched(h, k));
+        const done = isDone(h, k);
+        const missed = !done && h.freq.kind === "days" && sched(h, k) && k < t;
+        const cls = ["day", done ? "is-done" : missed ? "is-missed" : sched(h, k) ? (h.freq.kind === "days" ? "is-open" : "is-free") : "", k === t ? "is-today" : ""].join(" ");
+        return `<button class="${cls}" data-act="toggle-day" data-id="${h.id}" data-day="${k}" aria-pressed="${done}" aria-label="${esc(F_SHORT.format(dateOf(k)))}${missed ? ", verpasst" : ""}"${can ? "" : " disabled"}>${DOW[i]}<b>${dateOf(k).getDate()}</b></button>`;
+      }).join("");
+      return `<li class="hcard${finished(h) ? " is-fin" : ""}">
+        <div class="hc-top"><div><div class="hc-name">${esc(h.name)}</div><div class="hc-meta">${esc(freqText(h))} · ${esc(periodText(h))}</div></div>
+          <span class="hc-btns"><button class="icon-btn plain" data-act="edit-habit" data-id="${h.id}" aria-label="Habit ${esc(h.name)} bearbeiten">${I.edit}</button><button class="icon-btn" data-act="ask" data-key="habit:${h.id}" aria-expanded="${ui.confirm === "habit:" + h.id}" aria-label="Habit ${esc(h.name)} löschen">${I.trash}</button></span></div>
+        <div class="week">${cells}</div>
+        <div class="hc-stats">${streakHtml(h)}
+          <span>Quote <b>${q.pct == null ? "–" : q.pct + " %"}</b></span>
+          ${h.freq.kind === "weekly" ? `<span>Woche <b>${weekCount(h, ws)}/${h.freq.times}</b></span>` : ""}</div>
+        ${confirmBox("habit:" + h.id, "Habit samt Verlauf löschen?", "del-habit", "Löschen", h.id)}
+      </li>`;
+    };
+    return `<section class="view">
+      <button class="btn-big primary" data-act="new-habit">${I.plus}Neues Habit</button>
+      ${db.habits.length ? `<div class="weeknav">
+          <button class="icon-btn plain" data-act="week" data-d="-1" aria-label="Vorherige Woche"${canBack ? "" : " disabled"}>${I.back}</button>
+          <div class="wk">KW ${isoWeek(ws)}${ui.habits.week === 0 ? " · diese Woche" : ""}<small>${esc(F_DS.format(dateOf(ws)))} – ${esc(F_DS.format(dateOf(addDays(ws, 6))))}</small></div>
+          <button class="icon-btn plain" data-act="week" data-d="1" aria-label="Nächste Woche"${ui.habits.week < 0 ? "" : " disabled"}>${I.next}</button>
+        </div>
+        <div class="legend" aria-hidden="true"><span><i class="lg-done"></i>erledigt</span><span><i class="lg-open"></i>offen</span><span><i class="lg-miss"></i>verpasst</span></div>
+        <ul class="cards">${run.map(card).join("")}</ul>
+        ${run.length ? "" : `<div class="empty">Keine laufenden Habits.</div>`}
+        ${fin.length ? `<h2 class="group">Abgeschlossen</h2><ul class="cards">${fin.map(card).join("")}</ul>` : ""}`
+      : `<div class="empty">Ein Habit ist etwas, das du regelmäßig abhakst: an festen Wochentagen oder eine bestimmte Anzahl pro Woche, unbegrenzt oder für einen festen Zeitraum.</div>`}
+    </section>`;
+  }
+
+  function vHabitForm() {
+    const f = ui.hform;
+    return `<section class="view">
+      <button class="back-btn" data-act="cancel-habit">${I.back}Habits</button>
+      <h1 class="page-h">${f.editId ? "Habit bearbeiten" : "Neues Habit"}</h1>
+      ${f.editId ? `<div class="notice">${I.edit}<span>Änderungen gelten rückwirkend: Serie und Quote werden mit den neuen Einstellungen neu berechnet. Bereits abgehakte Tage bleiben gespeichert.</span></div>` : ""}
+      <div class="field"><label class="lbl" for="hb-name">Name</label>
+        <input class="txt big" id="hb-name" data-bind="hb-name" value="${esc(f.name)}" placeholder="z. B. 20 Minuten lesen" maxlength="60" autocomplete="off"></div>
+      <div class="panel">
+        <span class="lbl">Wie oft?</span>
+        <div class="seg" role="radiogroup" aria-label="Frequenz">
+          <button role="radio" aria-checked="${f.kind === "weekly"}" data-act="hf-kind" data-v="weekly">X-mal pro Woche</button>
+          <button role="radio" aria-checked="${f.kind === "days"}" data-act="hf-kind" data-v="days">Feste Wochentage</button>
+        </div>
+        ${f.kind === "weekly" ? `<div class="opt-row"><span>Mal pro Woche</span><div class="stepper">
+            <button data-act="hf-times" data-d="-1" aria-label="Weniger">−</button><output id="hf-times">${f.times}</output><button data-act="hf-times" data-d="1" aria-label="Mehr">+</button></div></div>`
+        : `<div class="daypick" role="group" aria-label="Wochentage">${DOW.map((d, i) => `<button data-act="hf-day" data-v="${i + 1}" aria-pressed="${f.days.includes(i + 1)}">${d}</button>`).join("")}</div>`}
+      </div>
+      <div class="panel">
+        <span class="lbl">Zeitraum</span>
+        <div class="seg" role="radiogroup" aria-label="Zeitraum">
+          <button role="radio" aria-checked="${!f.limited}" data-act="hf-limited" data-v="0">Unbegrenzt</button>
+          <button role="radio" aria-checked="${f.limited}" data-act="hf-limited" data-v="1">Feste Dauer</button>
+        </div>
+        ${f.limited ? `<div class="opt-row"><span>${f.editId ? "Tage ab Start" : "Tage ab heute"}</span><div class="stepper">
+            <button data-act="hf-dur" data-d="-1" aria-label="Kürzer">−</button><output id="hf-dur">${f.duration}</output><button data-act="hf-dur" data-d="1" aria-label="Länger">+</button></div></div>
+          <div class="chips">${[14, 21, 30, 66, 90].map((d) => `<button class="chip" data-act="hf-dur-set" data-v="${d}" aria-pressed="${f.duration === d}">${d} Tage</button>`).join("")}</div>
+          <span class="muted small">Endet am ${esc(F_FULL.format(dateOf(addDays(f.start || todayKey(), f.duration - 1))))}.</span>`
+        : `<span class="muted small">${f.editId ? `Läuft seit ${esc(F_FULL.format(dateOf(f.start)))}, bis du es löschst.` : "Startet heute und läuft, bis du es löschst."}</span>`}
+      </div>
+      ${ui.hErr ? `<p class="err">${esc(ui.hErr)}</p>` : ""}
+      <button class="btn-big primary" data-act="save-habit">${f.editId ? "Änderungen speichern" : "Habit anlegen"}</button>
+    </section>`;
+  }
+
+  // ---------- STATISTIKEN ----------
+  let chartData = {};
+  function vStats() {
+    const s = ui.stats;
+    const now = Date.now();
+    const from = s.range === "all" ? -Infinity : now - Number(s.range) * 864e5;
+    const series = new Map();
+    const tpls = [];
+    db.entries.slice().sort((a, b) => a.ts - b.ts).forEach((e) => {
+      e.items.forEach((it) => {
+        if (it.type !== "scale") return;
+        if (!tpls.some((x) => x.id === e.templateId)) tpls.push({ id: e.templateId, name: e.templateName });
+        const key = e.templateId + "|" + it.blockId;
+        if (!series.has(key)) series.set(key, { key, tplId: e.templateId, tpl: e.templateName, q: it.q, pts: [] });
+        const ser = series.get(key); ser.q = it.q;
+        if (it.value != null && e.ts >= from) ser.pts.push({ t: e.ts, v: it.value });
+      });
+    });
+    if (s.tpl !== "all" && !tpls.some((x) => x.id === s.tpl)) s.tpl = "all";
+    const shown = [...series.values()].filter((x) => s.tpl === "all" || x.tplId === s.tpl);
+    chartData = {};
+    let minT = Infinity;
+    shown.forEach((x) => x.pts.forEach((p) => { if (p.t < minT) minT = p.t; }));
+    const x0 = s.range === "all" ? (minT === Infinity ? now - 864e5 : minT) : from;
+    shown.forEach((x) => { chartData[x.key] = { pts: x.pts, x0, x1: now }; });
+
+    const habitRows = db.habits.map((h) => { const q = quote(h); return `<div class="qrow">
+        <div class="qr-top"><span>${esc(h.name)}</span><b>${q.pct == null ? "–" : q.pct + " %"}</b></div>
+        <div class="qbar" aria-hidden="true"><i style="width:${q.pct || 0}%"></i></div>
+        <div class="qr-sub"><span>${q.due ? `${q.d} von ${q.due} ${h.freq.kind === "weekly" ? "Soll-Einheiten" : "geplanten Tagen"}` : "Noch nichts fällig"}</span>${streakHtml(h)}</div>
+      </div>`; }).join("");
+
+    return `<section class="view">
+      <div class="sec-head"><h2 class="group">Skalen im Verlauf</h2></div>
+      <div class="seg" role="radiogroup" aria-label="Zeitraum">
+        ${[["30", "30 Tage"], ["90", "90 Tage"], ["all", "Alles"]].map(([v, l]) => `<button role="radio" aria-checked="${s.range === v}" data-act="range" data-v="${v}">${l}</button>`).join("")}
+      </div>
+      ${tpls.length > 1 ? `<div class="chips" role="group" aria-label="Vorlage">
+        <button class="chip" data-act="stats-tpl" data-id="all" aria-pressed="${s.tpl === "all"}">Alle Vorlagen</button>
+        ${tpls.map((x) => `<button class="chip" data-act="stats-tpl" data-id="${x.id}" aria-pressed="${s.tpl === x.id}">${esc(x.name)}</button>`).join("")}</div>` : ""}
+      ${shown.length ? shown.map((x) => {
+        const avg = x.pts.length ? x.pts.reduce((a, p) => a + p.v, 0) / x.pts.length : null;
+        return `<div class="chart-card"><div class="cc-q">${esc(x.q)}</div>
+          <div class="cc-sub">${esc(x.tpl)} · ${x.pts.length} ${x.pts.length === 1 ? "Wert" : "Werte"}${avg != null ? ` · Ø ${num(avg)}` : ""}</div>
+          <div class="chart" data-chart="${esc(x.key)}"></div></div>`;
+      }).join("") : `<div class="empty">Sobald du Einträge mit einer Skala 1–10 speicherst, erscheint hier ihr Verlauf.</div>`}
+      <h2 class="group">Erfüllungsquote der Habits</h2>
+      ${db.habits.length ? `<div class="panel">${habitRows}</div>` : `<div class="empty">Noch keine Habits angelegt.</div>`}
+      <p class="muted small" style="margin:0">Feste Wochentage: erledigte geplante Tage. X-mal pro Woche: erreichte Wochenziele, die laufende Woche zählt ab dem Moment, in dem ihr Ziel erreicht ist.</p>
+    </section>`;
+  }
+  function drawCharts() {
+    document.querySelectorAll("[data-chart]").forEach((el) => {
+      const c = chartData[el.dataset.chart]; if (!c) return;
+      const W = Math.max(240, Math.floor(el.clientWidth)), H = 150, L = 24, R = 10, T = 10, B = 24;
+      if (!c.pts.length) { el.innerHTML = `<p class="muted small" style="margin:12px 0">Keine Werte in diesem Zeitraum.</p>`; return; }
+      const span = c.x1 - c.x0;
+      const sx = (t) => (span <= 0 ? L + (W - L - R) / 2 : L + ((t - c.x0) / span) * (W - L - R));
+      const sy = (v) => T + ((10 - v) / 9) * (H - T - B);
+      const grid = [1, 4, 7, 10].map((v) => `<line class="c-grid" x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}"/><text class="c-lab" x="${L - 6}" y="${sy(v) + 4}" text-anchor="end">${v}</text>`).join("");
+      const P = c.pts.map((p) => [sx(p.t), sy(p.v)]);
+      const line = P.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+      const area = P.length > 1 ? `<path class="c-area" d="${line} L${P[P.length - 1][0].toFixed(1)} ${sy(1)} L${P[0][0].toFixed(1)} ${sy(1)} Z"/>` : "";
+      const avg = c.pts.reduce((a, p) => a + p.v, 0) / c.pts.length;
+      const dots = P.map((p, i) => i === P.length - 1 ? "" : `<circle class="c-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${P.length > 40 ? 2 : 3}"/>`).join("");
+      const last = P[P.length - 1];
+      const d0 = F_DS.format(new Date(c.x0)), d1 = "Heute";
+      el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf, ${c.pts.length} Werte, Durchschnitt ${num(avg)}">
+        ${grid}
+        <line class="c-avg" x1="${L}" x2="${W - R}" y1="${sy(avg).toFixed(1)}" y2="${sy(avg).toFixed(1)}"/>
+        ${area}<path class="c-line" d="${line}"/>${dots}
+        <circle class="c-end" cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="5"/>
+        <text class="c-lab" x="${L}" y="${H - 6}" text-anchor="start">${esc(d0)}</text>
+        <text class="c-lab" x="${W - R}" y="${H - 6}" text-anchor="end">${d1}</text>
+      </svg>`;
+    });
+  }
+
+  // ---------- EINSTELLUNGEN ----------
+  function vSettings() {
+    const th = db.settings.theme;
+    return `<section class="view">
+      <div class="panel">
+        <div class="set-row"><span class="lbl">Darstellung</span>
+          <div class="seg" role="radiogroup" aria-label="Darstellung">
+            ${[["system", "System"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, l]) => `<button role="radio" aria-checked="${th === v}" data-act="theme" data-v="${v}">${l}</button>`).join("")}
+          </div></div>
+      </div>
+      <h2 class="group">Daten & Datenschutz</h2>
+      <div class="panel">
+        <div class="set-row">
+          <p>Alles bleibt auf diesem Gerät. Kein Account, kein Server, keine Datenerhebung, keine Benachrichtigungen. Die Daten liegen im Speicher dieser App auf dem Gerät. Wer die App vom Home-Bildschirm löscht, löscht damit auch das Journal. Lege deshalb ab und zu eine Sicherung an.</p>
+          ${storageOk ? "" : `<p class="err">Der Speicher ist gerade nicht verfügbar, etwa im privaten Modus. Änderungen gehen beim Schließen verloren.</p>`}
+          <div class="kv"><span>Vorlagen</span><span>${db.templates.length}</span><span>Einträge</span><span>${db.entries.length}</span><span>Habits</span><span>${db.habits.length}</span></div>
+        </div>
+        <div class="set-row"><span class="lbl">Sicherung</span>
+          <p>Kopiert alle Daten als Text. Speichere ihn z. B. in Notizen und füge ihn hier oder in einer anderen Installation von Tagwerk wieder ein.</p>
+          <div class="row-actions"><button class="btn-sec" data-act="backup-copy">Sicherung kopieren</button><button class="btn-sec" data-act="backup-open" aria-expanded="${ui.backup === "paste"}">Sicherung einfügen</button></div>
+          ${ui.backup === "show" ? `<textarea class="txt" id="bk-out" readonly rows="4">${esc(JSON.stringify(db))}</textarea><p>Kopieren hat nicht automatisch geklappt. Markiere den Text und kopiere ihn selbst.</p>` : ""}
+          ${ui.backup === "paste" ? `<textarea class="txt" id="bk-in" data-bind="bk-in" rows="4" placeholder="Sicherung hier einfügen">${esc(ui.bkText || "")}</textarea>
+            ${ui.bkErr ? `<p class="err">${esc(ui.bkErr)}</p>` : ""}
+            ${ui.confirm === "restore" ? confirmBox("restore", "Alle aktuellen Daten durch die Sicherung ersetzen?", "restore-final", "Ersetzen")
+            : `<button class="btn-sec primary" data-act="restore">Wiederherstellen</button>`}` : ""}
+        </div>
+        <div class="set-row">
+          ${ui.confirm === "wipe" ? confirmBox("wipe", "Alle Vorlagen, Einträge und Habits endgültig löschen?", "wipe-final", "Alles löschen")
+          : `<button class="btn-sec" data-act="ask" data-key="wipe">${I.trash}Alle Daten löschen</button>`}
+        </div>
+      </div>
+      <h2 class="group">Über</h2>
+      <div class="panel"><div class="kv"><span>App</span><span>Tagwerk</span><span>Version</span><span>1.0 · Offline-App</span></div>
+        <p class="muted small" style="margin:0">Journaling und Habits werden getrennt erfasst und in den Statistiken zusammengeführt. Export, Erinnerungen und App-Sperre folgen in späteren Versionen.</p></div>
+    </section>`;
+  }
+
+  // ---------- render ----------
+  const RENDER = { start: vStart, journal: vJournal, habits: vHabits, statistiken: vStats, einstellungen: vSettings };
+  let shownDay = todayKey();
+  function checkDay() { if (todayKey() !== shownDay) { render(); return true; } return false; }
+  function render() {
+    shownDay = todayKey();
+    $("viewTitle").textContent = TITLES[ui.tab];
+    document.querySelectorAll(".tabbar a").forEach((a) => { if (a.dataset.view === ui.tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    $("main").innerHTML = RENDER[ui.tab]();
+    if (ui.tab === "statistiken") drawCharts();
+  }
+  const top = () => window.scrollTo(0, 0);
+  function go(tab) {
+    if (ui.tab === tab) { render(); return; }
+    if (location.hash !== "#" + tab) location.hash = tab; else { ui.tab = tab; render(); }
+  }
+  function fromHash() {
+    const h = location.hash.slice(1);
+    ui.tab = VIEWS.includes(h) ? h : "start";
+    ui.confirm = null;
+    render(); top();
+  }
+
+  // ---------- actions ----------
+  const findT = (id) => db.templates.find((x) => x.id === id);
+  const findH = (id) => db.habits.find((x) => x.id === id);
+  const draftHasData = () => ui.draft && Object.values(ui.draft.answers).some((v) => v !== undefined && v !== null && v !== "" && v !== false);
+  const editorHasData = () => ui.editor && (ui.editor.name.trim() || ui.editor.blocks.some((b) => b.q.trim()));
+  const newBlock = (type) => ({ id: uid(), q: "", type });
+
+  const ACT = {
+    "confirm-cancel"() { ui.confirm = null; render(); },
+    ask(_, b) { ui.confirm = ui.confirm === b.dataset.key ? null : b.dataset.key; render(); },
+    "remove-examples"() { removeExamples(); save(); ui.confirm = null; render(); toast("Beispieldaten entfernt"); },
+    "load-examples"() { addExamples(db); save(); render(); toast("Beispieldaten geladen"); },
+    "backup-copy"() {
+      const txt = JSON.stringify(db);
+      const fallback = () => { ui.backup = "show"; render(); const el = $("bk-out"); if (el) { el.focus(); el.select(); } };
+      try { navigator.clipboard.writeText(txt).then(() => { ui.backup = null; render(); toast("Sicherung kopiert"); }, fallback); } catch (e) { fallback(); }
+    },
+    "backup-open"() { ui.backup = ui.backup === "paste" ? null : "paste"; ui.bkErr = ""; ui.confirm = null; render(); },
+    restore() {
+      let d = null;
+      try { d = JSON.parse((ui.bkText || "").trim()); } catch (e) { d = null; }
+      const ok = d && typeof d === "object" && Array.isArray(d.templates) && Array.isArray(d.entries) && Array.isArray(d.habits);
+      ui.bkErr = ok ? "" : "Das ist keine gültige Tagwerk-Sicherung. Kopiere den Text vollständig und füge ihn erneut ein.";
+      ui.confirm = ok ? "restore" : null; render();
+    },
+    "restore-final"() {
+      db = normalize(JSON.parse(ui.bkText.trim())); save(); applyTheme();
+      ui.backup = null; ui.bkText = ""; ui.confirm = null; render(); toast("Sicherung wiederhergestellt");
+    },
+    "wipe-final"() { db = { ...blank(), settings: db.settings }; save(); ui.confirm = null; ui.draft = null; ui.editor = null; render(); toast("Alle Daten gelöscht"); },
+    theme(_, b) { db.settings.theme = b.dataset.v; save(); applyTheme(); render(); },
+
+    "toggle-day"(id, b) { const h = findH(id); if (!h) return; toggleDay(h, b.dataset.day); render(); },
+
+    // journal
+    "to-list"() { ui.journal.view = "list"; ui.confirm = null; render(); top(); },
+    filter(id) { ui.journal.filter = id; render(); },
+    "open-entry"(id) { ui.journal.view = "entry"; ui.journal.entryId = id; ui.confirm = null; if (ui.tab !== "journal") go("journal"); else { render(); top(); } },
+    "del-entry"(id) { db.entries = db.entries.filter((x) => x.id !== id); save(); ui.confirm = null; ui.journal.view = "list"; render(); toast("Eintrag gelöscht"); },
+    "del-tpl"(id) { db.templates = db.templates.filter((x) => x.id !== id); save(); ui.confirm = null; render(); toast("Vorlage gelöscht"); },
+    "new-template"() { ui.editor = { name: "", blocks: [newBlock("scale")] }; ui.edErr = ""; ui.confirm = null; ui.journal.view = "editor"; render(); top(); },
+    "add-block"(_, b) { ui.editor.blocks.push(newBlock(b.dataset.v)); ui.confirm = null; ui.edErr = ""; render(); const nb = ui.editor.blocks[ui.editor.blocks.length - 1]; const el = $("q-" + nb.id); if (el) el.focus({ preventScroll: false }); },
+    "blk-type"(id, b) { const bl = ui.editor.blocks.find((x) => x.id === id); if (bl) bl.type = b.dataset.v; ui.confirm = null; render(); },
+    "blk-move"(id, b) { const a = ui.editor.blocks, i = a.findIndex((x) => x.id === id), j = i + Number(b.dataset.d); if (i < 0 || j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; ui.confirm = null; render(); },
+    "blk-del"(id) { ui.editor.blocks = ui.editor.blocks.filter((x) => x.id !== id); ui.confirm = null; render(); },
+    "save-tpl"() {
+      const ed = ui.editor;
+      ui.edErr = !ed.name.trim() ? "Gib der Vorlage einen Namen."
+        : !ed.blocks.length ? "Füge mindestens einen Baustein hinzu."
+        : ed.blocks.some((b) => !b.q.trim()) ? "Jeder Baustein braucht eine Frage. Fülle sie aus oder entferne leere Bausteine." : "";
+      ui.confirm = ui.edErr ? null : "save-tpl"; render();
+    },
+    "save-tpl-final"() {
+      const ed = ui.editor;
+      db.templates.push({ id: uid(), name: ed.name.trim(), createdAt: Date.now(), blocks: ed.blocks.map((b) => ({ id: b.id, q: b.q.trim(), type: b.type })) });
+      save(); ui.editor = null; ui.confirm = null; ui.journal.view = "list"; render(); top(); toast("Vorlage gespeichert");
+    },
+    "leave-editor"() { if (editorHasData()) { ui.confirm = "leave-editor"; render(); top(); } else ACT["discard-editor"](); },
+    "discard-editor"() { ui.editor = null; ui.confirm = null; ui.journal.view = "list"; render(); top(); },
+    fill(id) {
+      if (!findT(id)) return;
+      if (!(ui.draft && ui.draft.tplId === id)) ui.draft = { tplId: id, answers: {} };
+      ui.fillErr = ""; ui.confirm = null; ui.journal.view = "fill";
+      if (ui.tab !== "journal") go("journal"); else { render(); top(); }
+    },
+    scale(id, b) {
+      const v = Number(b.dataset.v), cur = ui.draft.answers[id];
+      ui.draft.answers[id] = cur === v ? null : v;
+      b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(Number(x.dataset.v) === ui.draft.answers[id])));
+    },
+    "leave-fill"() { if (draftHasData()) { ui.confirm = "leave-fill"; render(); top(); } else ACT["discard-draft"](); },
+    "discard-draft"() { ui.draft = null; ui.confirm = null; ui.journal.view = "list"; render(); top(); },
+    "save-entry"() {
+      const tp = findT(ui.draft.tplId); if (!tp) return;
+      const a = ui.draft.answers;
+      const items = tp.blocks.map((b) => ({ blockId: b.id, q: b.q, type: b.type,
+        value: b.type === "check" ? !!a[b.id] : b.type === "text" ? (a[b.id] || "").trim() : (a[b.id] ?? null) }));
+      const answered = items.some((it) => it.type === "check" || (it.type === "scale" && it.value != null) || (it.type === "text" && it.value));
+      if (!answered) { ui.fillErr = "Beantworte mindestens eine Frage."; render(); return; }
+      db.entries.push({ id: uid(), templateId: tp.id, templateName: tp.name, ts: Date.now(), items });
+      save(); ui.draft = null; ui.fillErr = ""; ui.journal.view = "list"; render(); top(); toast("Eintrag gespeichert");
+    },
+
+    // habits
+    week(_, b) { ui.habits.week = Math.min(0, ui.habits.week + Number(b.dataset.d)); render(); },
+    "new-habit"() { ui.hform = { name: "", kind: "weekly", times: 3, days: [1, 3, 5], limited: false, duration: 30 }; ui.hErr = ""; ui.habits.view = "form"; render(); top(); },
+    "edit-habit"(id) {
+      const h = findH(id); if (!h) return;
+      ui.hform = { editId: h.id, start: h.start, name: h.name, kind: h.freq.kind,
+        times: h.freq.kind === "weekly" ? h.freq.times : 3, days: h.freq.kind === "days" ? h.freq.days.slice() : [1, 3, 5],
+        limited: !!h.duration, duration: h.duration || 30 };
+      ui.hErr = ""; ui.confirm = null; ui.habits.view = "form"; render(); top();
+    },
+    "cancel-habit"() { ui.hform = null; ui.habits.view = "list"; render(); top(); },
+    "hf-kind"(_, b) { ui.hform.kind = b.dataset.v; render(); },
+    "hf-times"(_, b) { ui.hform.times = Math.max(1, Math.min(7, ui.hform.times + Number(b.dataset.d))); $("hf-times").textContent = ui.hform.times; },
+    "hf-day"(_, b) { const d = Number(b.dataset.v), a = ui.hform.days; ui.hform.days = a.includes(d) ? a.filter((x) => x !== d) : [...a, d].sort(); render(); },
+    "hf-limited"(_, b) { ui.hform.limited = b.dataset.v === "1"; render(); },
+    "hf-dur"(_, b) { ui.hform.duration = Math.max(1, Math.min(365, ui.hform.duration + Number(b.dataset.d))); render(); },
+    "hf-dur-set"(_, b) { ui.hform.duration = Number(b.dataset.v); render(); },
+    "save-habit"() {
+      const f = ui.hform;
+      ui.hErr = !f.name.trim() ? "Gib dem Habit einen Namen." : f.kind === "days" && !f.days.length ? "Wähle mindestens einen Wochentag." : "";
+      if (ui.hErr) { render(); return; }
+      const freq = f.kind === "weekly" ? { kind: "weekly", times: f.times } : { kind: "days", days: f.days.slice().sort() };
+      const ex = f.editId ? findH(f.editId) : null;
+      if (ex) { ex.name = f.name.trim(); ex.freq = freq; ex.duration = f.limited ? f.duration : null; }
+      else db.habits.push({ id: uid(), name: f.name.trim(), createdAt: Date.now(), start: todayKey(), duration: f.limited ? f.duration : null, freq, log: {} });
+      save(); ui.hform = null; ui.habits.view = "list"; if (!ex) ui.habits.week = 0; render(); top(); toast(ex ? "Änderungen gespeichert" : "Habit angelegt");
+    },
+    "del-habit"(id) { db.habits = db.habits.filter((x) => x.id !== id); save(); ui.confirm = null; render(); toast("Habit gelöscht"); },
+
+    // stats
+    range(_, b) { ui.stats.range = b.dataset.v; render(); },
+    "stats-tpl"(id) { ui.stats.tpl = id; render(); },
+  };
+
+  document.addEventListener("click", (e) => {
+    // Ansicht stammt noch vom Vortag (App lag über Nacht im Hintergrund): erst aktualisieren, Tipp nicht ausführen
+    if (checkDay()) { e.preventDefault(); toast("Neuer Tag, Ansicht aktualisiert"); return; }
+    const tab = e.target.closest(".tabbar a");
+    if (tab && tab.dataset.view === ui.tab) {
+      // erneutes Tippen auf den aktiven Tab führt zur Übersicht zurück
+      e.preventDefault();
+      if (ui.tab === "journal" && ui.journal.view === "fill" && draftHasData()) { ui.confirm = "leave-fill"; render(); top(); return; }
+      if (ui.tab === "journal" && ui.journal.view === "editor" && editorHasData()) { ui.confirm = "leave-editor"; render(); top(); return; }
+      if (ui.tab === "journal") { ui.journal.view = "list"; }
+      if (ui.tab === "habits") { ui.habits.view = "list"; ui.habits.week = 0; }
+      ui.confirm = null; render(); top(); return;
+    }
+    const b = e.target.closest("[data-act]");
+    if (!b || b.disabled) return;
+    const fn = ACT[b.dataset.act];
+    if (fn) fn(b.dataset.id, b, e);
+  });
+  document.addEventListener("input", (e) => {
+    const t = e.target, bind = t.dataset && t.dataset.bind;
+    if (!bind) return;
+    if (bind === "tpl-name") ui.editor.name = t.value;
+    else if (bind === "q") { const bl = ui.editor.blocks.find((x) => x.id === t.dataset.id); if (bl) bl.q = t.value; }
+    else if (bind === "answer") ui.draft.answers[t.dataset.id] = t.value;
+    else if (bind === "hb-name") ui.hform.name = t.value;
+    else if (bind === "bk-in") ui.bkText = t.value;
+  });
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset && t.dataset.bind === "answer-check") {
+      ui.draft.answers[t.dataset.id] = t.checked;
+      const lab = t.parentElement.querySelector("span"); if (lab) lab.textContent = t.checked ? "Ja" : "Nein";
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.matches && e.target.matches("input.txt")) {
+      e.preventDefault();
+      if (e.target.dataset.bind === "hb-name") ACT["save-habit"]();
+    }
+  });
+  window.addEventListener("hashchange", fromHash);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkDay(); });
+  window.addEventListener("focus", checkDay);
+  window.addEventListener("pageshow", checkDay);
+  setInterval(checkDay, 30000);
+  let rz;
+  window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (ui.tab === "statistiken") drawCharts(); }, 150); });
+
+  // ---------- boot ----------
+  db = load();
+  save();
+  applyTheme();
+  fromHash();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+
+</body></html>
