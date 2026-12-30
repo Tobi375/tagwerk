@@ -1,6 +1,8 @@
 // Tagwerk Offline: zeigt sofort die gespeicherte Fassung und lädt Updates im Hintergrund nach.
-// Bei einer neuen Version die Zahl erhöhen, damit alte Caches aufgeräumt werden.
-const CACHE = "tagwerk-v1";
+// Alle Apps unter tobi375.github.io teilen sich den Cache-Speicher.
+// Deshalb räumt Tagwerk nur eigene Caches auf (Präfix "tagwerk-"), nie die anderer Apps.
+const PREFIX = "tagwerk-";
+const CACHE = PREFIX + "v2";
 const CORE = ["./", "index.html", "manifest.json", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -10,7 +12,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -21,6 +23,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   const isFont = url.host === "fonts.googleapis.com" || url.host === "fonts.gstatic.com";
   if (url.origin !== location.origin && !isFont) return;
+  // Nur Anfragen aus dem eigenen Ordner /tagwerk/ bedienen.
+  if (url.origin === location.origin && !url.pathname.startsWith(new URL("./", self.registration.scope).pathname)) return;
 
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
