@@ -2,7 +2,9 @@
 // Alle Apps unter tobi375.github.io teilen sich den Cache-Speicher.
 // Deshalb räumt Tagwerk nur eigene Caches auf (Präfix "tagwerk-"), nie die anderer Apps.
 const PREFIX = "tagwerk-";
-const CACHE = PREFIX + "v2";
+const CACHE = PREFIX + "v3";
+// Wartet höchstens ms Millisekunden aufs Netz, damit ein schwaches Funknetz nichts blockiert.
+const withTimeout = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r(undefined), ms))]);
 const CORE = ["./", "index.html", "manifest.json", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -37,7 +39,7 @@ self.addEventListener("fetch", (e) => {
         })
         .catch(() => cached);
       // Schriften ändern sich nie: aus dem Cache, sonst einmal laden.
-      if (isFont) return cached || fresh;
+      if (isFont) return cached || withTimeout(fresh, 2500).then((r) => r || Response.error());
       // Alles andere: sofort aus dem Cache, Update kommt beim nächsten Öffnen.
       if (cached) { e.waitUntil(fresh); return cached; }
       return fresh;
