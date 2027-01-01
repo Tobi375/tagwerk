@@ -236,6 +236,65 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
 .legend .lg-open { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .legend .lg-miss { box-shadow: inset 0 0 0 2px var(--danger); }
 .hc-btns { display: flex; gap: 8px; flex: none; }
+.day.is-joker b { background: color-mix(in srgb, var(--flame) 18%, transparent); box-shadow: inset 0 0 0 2px var(--flame); color: var(--flame); }
+.day.is-freeday b { background: var(--sunk); box-shadow: inset 0 0 0 1.5px var(--muted); color: var(--muted); }
+.legend .lg-joker { background: color-mix(in srgb, var(--flame) 22%, transparent); box-shadow: inset 0 0 0 2px var(--flame); }
+.legend .lg-freeday { background: var(--sunk); box-shadow: inset 0 0 0 1.5px var(--muted); }
+.joker { display: inline-flex; align-items: center; gap: 4px; color: var(--flame); font-weight: 600; }
+.joker .ico { width: 16px; height: 16px; }
+.joker.zero { color: var(--muted); font-weight: 500; }
+.phase { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.phase-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.phase-top b { font-weight: 600; color: var(--fg); }
+.pbar { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
+.pbar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width 400ms ease; }
+.wbar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.wbar i { height: 8px; border-radius: 3px; background: var(--sunk); }
+.wbar i.d { background: var(--accent); }
+.wbar i.f { background: var(--muted); }
+.wbar i.m { background: var(--danger); }
+.wbar i.t { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.wbar i.x { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.phase-note { font-size: 13px; color: var(--muted); }
+.rules { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.rules li::marker { color: var(--accent); font-weight: 700; }
+.locked-type { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.locked-type .ico { width: 16px; height: 16px; }
+.seg-sm { flex: 0 1 230px; }
+.start-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.start-row .txt { flex: 1 1 160px; max-width: 220px; }
+.icon-btn.pin-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.pins { display: flex; flex-direction: column; gap: 10px; }
+.pcard { background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pc-top { display: flex; align-items: flex-start; gap: 10px; }
+.pc-top > div { flex: 1; min-width: 0; }
+.pc-name { font: 700 17px/1.25 var(--font-display); overflow-wrap: anywhere; }
+.pc-meta { font-size: 13px; color: var(--muted); }
+.pc-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.pc-big { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.pc-big .ico { width: 26px; height: 26px; color: var(--flame); align-self: center; }
+.pc-big b { font: 700 44px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.pc-big b small { font-size: 24px; color: var(--muted); }
+.pc-big span { font-size: 14px; color: var(--muted); }
+.pc-side { margin-left: auto; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.heat { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.heat i { height: 14px; border-radius: 4px; background: var(--sunk); }
+.heat i.d { background: var(--accent); }
+.heat i.j { background: color-mix(in srgb, var(--flame) 60%, transparent); }
+.heat i.f { background: var(--idle); }
+.heat i.m { background: color-mix(in srgb, var(--danger) 35%, var(--sunk)); }
+.heat i.t { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.heat i.x, .heat i.n { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.tbars { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; height: 46px; }
+.tbars .tb { position: relative; height: 100%; }
+.tbars .tb i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px 4px 2px 2px; background: var(--idle); }
+.tbars .tb.ok i { background: var(--accent); }
+.tbars .tb.cur i { opacity: 0.75; }
+.tbars .goal { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed var(--muted); }
+.hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.hist li { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 14px; min-width: 0; }
+.hist li span { white-space: pre-line; overflow-wrap: anywhere; }
+.hist time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .day.is-today { border-color: var(--line); background: var(--bg); }
 .day:disabled { cursor: default; opacity: 0.4; }
 .day.is-done:disabled { opacity: 0.7; }
@@ -258,6 +317,29 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
 .tick { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 2px solid var(--accent); background: none; color: transparent; display: grid; place-items: center; }
 .tick .ico { width: 22px; height: 22px; stroke-width: 2.4; }
 .tick[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+/* Abhaken: Kreis füllt sich von innen, federt, Haken zeichnet sich */
+.tick.pop, .day.pop b { animation: tick-fill 240ms ease-out, tick-spring 460ms cubic-bezier(.3, 1.6, .5, 1); }
+.day.pop b { --fill-r: 15px; }
+.tick.pop .ico path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: tick-draw 260ms 140ms ease-out forwards; }
+@keyframes tick-fill { from { background: transparent; box-shadow: inset 0 0 0 0 var(--accent); } to { background: transparent; box-shadow: inset 0 0 0 var(--fill-r, 23px) var(--accent); } }
+@keyframes tick-spring { 0% { transform: scale(1); } 40% { transform: scale(1.16); } 70% { transform: scale(.95); } 100% { transform: scale(1); } }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+/* Tagesring und „Alles erledigt“ */
+.today-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.today-head > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.today-head .group { margin: 0; }
+.ring { position: relative; width: 42px; height: 42px; flex: none; }
+.ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--sunk); stroke-width: 4; }
+.ring-prog { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100 200; transition: stroke-dashoffset 520ms cubic-bezier(.4, 0, .2, 1); }
+.ring .ico { position: absolute; inset: 0; margin: auto; width: 19px; height: 19px; color: var(--accent); stroke-width: 2.6; opacity: 0; transform: scale(.4); transition: opacity 200ms 380ms, transform 320ms 380ms cubic-bezier(.3, 1.6, .5, 1); }
+.ring.full .ico { opacity: 1; transform: none; }
+.panel.all-done { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); transition: background-color 450ms, border-color 450ms; }
+.panel.celebrate .ring { animation: tick-spring 520ms 440ms cubic-bezier(.3, 1.6, .5, 1) both; }
+.panel.celebrate .ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); animation: ring-ripple 900ms 460ms ease-out both; pointer-events: none; }
+.panel.celebrate .today-head > div { animation: rise 420ms 320ms ease-out both; }
+@keyframes ring-ripple { from { transform: scale(1); opacity: .8; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .quick { display: flex; flex-direction: column; gap: 8px; }
 .quick .btn-sec { justify-content: space-between; width: 100%; min-width: 0; }
 .quick .btn-sec span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -318,6 +400,9 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
 
 @media (prefers-reduced-motion: reduce) {
   .switch, .switch::after { transition: none; }
+  .tick.pop, .tick.pop .ico path, .day.pop b, .ring, .ring .ico, .ring-prog, .panel.all-done, .panel.celebrate .today-head > div { animation: none !important; transition: none !important; }
+  .tick.pop .ico path { stroke-dashoffset: 0; }
+  .panel.celebrate .ring::after { display: none; }
 }
 </style>
 
@@ -470,25 +555,99 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
   const refDay = (h) => (finished(h) ? hEnd(h) : todayKey());
   function weekCount(h, ws) { let n = 0; for (let i = 0; i < 7; i++) { const k = addDays(ws, i); if (active(h, k) && isDone(h, k)) n++; } return n; }
   function weekExpected(h, ws) { let a = 0; for (let i = 0; i < 7; i++) if (active(h, addDays(ws, i))) a++; return Math.min(h.freq.times, a); }
-  function streak(h) {
-    const t = todayKey(), ref = refDay(h);
-    let n = 0;
-    if (h.freq.kind === "days") {
-      // aufeinanderfolgende geplante Tage; ein heute noch offener Tag bricht die Serie nicht
-      for (let k = ref, i = 0; k >= h.start && i < 4000; k = addDays(k, -1), i++) {
-        if (!sched(h, k)) continue;
-        if (isDone(h, k)) n++; else if (k === t) continue; else break;
-      }
-      return { n, unit: n === 1 ? "Tag" : "Tage" };
-    }
-    const first = weekStart(h.start), cur = weekStart(t);
-    for (let ws = weekStart(ref), i = 0; ws >= first && i < 600; ws = addDays(ws, -7), i++) {
-      const exp = weekExpected(h, ws);
-      if (exp === 0) break;
-      if (weekCount(h, ws) >= exp) n++; else if (ws === cur && !finished(h)) continue; else break;
-    }
-    return { n, unit: n === 1 ? "Woche" : "Wochen" };
+  // ---------- Serien, Joker und Tobi-Methode ----------
+  // Alles wird bei jeder Anzeige aus dem Abhak-Verlauf neu berechnet. Nachträgliches Abhaken bleibt dadurch immer stimmig.
+  const TOBI_DEF = { base: 7, build: 30, bj: 2, free: 1, se: 5, sm: null }; // sm = null: Saver unbegrenzt
+  const isTobi = (h) => !!(h.method && h.method.kind === "tobi");
+  const isTrack = (h) => !!(h.method && h.method.kind === "track");
+  function logH(h, text) { (h.history = h.history || []).push({ ts: Date.now(), text }); }
+  function describe(h) {
+    const d = { Name: `„${h.name}“`, Methode: isTobi(h) ? "Tobi-Methode" : isTrack(h) ? "Nur tracken" : "Eigene Regeln",
+      Start: F_DS.format(dateOf(h.start)), Zeitraum: h.duration ? `${h.duration} Tage` : "unbegrenzt" };
+    if (isTobi(h)) { const c = { ...TOBI_DEF, ...h.method }; d.Regeln = `Fundament ${c.base} · Aufbau bis ${c.build} · ${c.bj} Joker · ${c.free} frei/Woche · Saver alle ${c.se} Wochen${c.sm == null ? "" : `, max. ${c.sm}`}`; }
+    else if (isTrack(h)) d.Wochenziel = h.method.goal ? `${h.method.goal}×` : "keins";
+    else { d["Häufigkeit"] = freqText(h); d.Joker = h.jokers ? `nach ${h.jokers.every}, max. ${h.jokers.max}` : "aus"; }
+    return d;
   }
+  function trackWeeks(h, count = 8) {
+    const cur = weekStart(todayKey()), out = [];
+    for (let i = count - 1; i >= 0; i--) { const ws = addDays(cur, -7 * i); out.push(addDays(ws, 6) < h.start ? null : { ws, n: weekCount(h, ws) }); }
+    return out;
+  }
+  function trackAvg(h) {
+    const w = trackWeeks(h).filter(Boolean), cur = weekStart(todayKey()), past = w.filter((x) => x.ws !== cur), use = past.length ? past : w;
+    return use.length ? use.reduce((a, x) => a + x.n, 0) / use.length : 0;
+  }
+  function evalH(h) {
+    const t = todayKey(), ref = refDay(h), fin = finished(h), marks = {};
+    if (isTobi(h)) return evalTobi(h, t, ref, fin, marks);
+    if (isTrack(h)) return { n: 0, unit: "", bank: 0, best: 0, marks, weekMarks: {}, track: true };
+    const jk = h.jokers || null;
+    let n = 0, bank = 0, prog = 0, best = 0;
+    const earn = () => { if (!jk) return; prog++; if (prog >= jk.every) { prog = 0; if (bank < jk.max) bank++; } };
+    if (h.freq.kind === "days") {
+      for (let k = h.start, i = 0; k <= ref && i < 5000; k = addDays(k, 1), i++) {
+        if (!sched(h, k)) continue;
+        if (isDone(h, k)) { n++; earn(); if (n > best) best = n; }
+        else if (k === t) continue; // heute noch offen: bricht nichts
+        else if (bank > 0) { bank--; marks[k] = "joker"; }
+        else { n = 0; prog = 0; marks[k] = "missed"; }
+      }
+      return { n, unit: n === 1 ? "Tag" : "Tage", bank, prog, jk, best, marks, weekMarks: {} };
+    }
+    const weekMarks = {}, cur = weekStart(t);
+    for (let ws = weekStart(h.start), i = 0; ws <= weekStart(ref) && i < 800; ws = addDays(ws, 7), i++) {
+      const exp = weekExpected(h, ws);
+      if (!exp) continue;
+      if (weekCount(h, ws) >= exp) { n++; earn(); if (n > best) best = n; }
+      else if (ws === cur && !fin) continue; // laufende Woche zählt erst, wenn erfüllt
+      else if (bank > 0) { bank--; weekMarks[ws] = "joker"; }
+      else { n = 0; prog = 0; weekMarks[ws] = "missed"; }
+    }
+    return { n, unit: n === 1 ? "Woche" : "Wochen", bank, prog, jk, best, marks, weekMarks };
+  }
+  function evalTobi(h, t, ref, fin, marks) {
+    const c = { ...TOBI_DEF, ...h.method };
+    let phase = 1, days = 0, bjUsed = 0, weeks = 0, savers = 0, sprog = 0, perfect = 0, p3start = null, bucket = null, curWeek = null;
+    const closeWeek = (b, final) => {
+      const miss = b.keys.filter((k) => !isDone(h, k) && k !== t);
+      if (!final) { // laufende Woche: nur vorläufig markieren
+        miss.forEach((k, i) => { marks[k] = i < c.free ? "free" : "missed"; });
+        curWeek = { ws: b.ws, keys: b.keys, miss: miss.length };
+        return;
+      }
+      if (miss.length <= c.free) {
+        weeks++;
+        miss.forEach((k) => { marks[k] = "free"; });
+        const perf = miss.length === 0 && b.keys.length === 7;
+        if (perf) perfect++;
+        sprog += perf ? 2 : 1; // perfekte Woche zählt doppelt
+        while (sprog >= c.se) { sprog -= c.se; if (c.sm == null || savers < c.sm) savers++; }
+      } else if (savers > 0) { savers--; miss.forEach((k) => { marks[k] = "joker"; }); }
+      else { weeks = 0; sprog = 0; miss.forEach((k) => { marks[k] = "missed"; }); }
+    };
+    for (let k = h.start, i = 0; k <= ref && i < 5000; k = addDays(k, 1), i++) {
+      if (phase < 3) {
+        if (isDone(h, k)) {
+          days++;
+          if (phase === 1 && days >= c.base) phase = 2;
+          if (phase === 2 && days >= c.build) { phase = 3; p3start = addDays(k, 1); }
+        } else if (k === t) continue;
+        else if (phase === 2 && bjUsed < c.bj) { bjUsed++; marks[k] = "joker"; }
+        else { phase = 1; days = 0; bjUsed = 0; marks[k] = "missed"; }
+        continue;
+      }
+      const ws = weekStart(k);
+      if (!bucket || bucket.ws !== ws) { if (bucket) closeWeek(bucket, true); bucket = { ws, keys: [] }; }
+      bucket.keys.push(k);
+    }
+    if (bucket) closeWeek(bucket, fin || addDays(bucket.ws, 6) < t);
+    const tobi = { phase, days, bjLeft: c.bj - bjUsed, weeks, savers, sprog, perfect, cfg: c, curWeek, p3start };
+    if (phase < 3) return { n: days, unit: days === 1 ? "Tag" : "Tage", bank: phase === 2 ? c.bj - bjUsed : 0, marks, weekMarks: {}, tobi };
+    return { n: weeks, unit: weeks === 1 ? "Woche" : "Wochen", bank: savers, marks, weekMarks: {}, tobi };
+  }
+  function streak(h) { const e = evalH(h); return { n: e.n, unit: e.unit }; }
+  const phaseShort = (e) => !e.tobi ? "" : e.tobi.phase === 1 ? `Fundament ${e.tobi.days}/${e.tobi.cfg.base}` : e.tobi.phase === 2 ? `Aufbau ${e.tobi.days}/${e.tobi.cfg.build}` : "Wochenphase";
   function quote(h) {
     const t = todayKey(), ref = refDay(h);
     let d = 0, due = 0;
@@ -508,16 +667,18 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     }
     return { d, due, pct: due ? Math.round((d / due) * 100) : null };
   }
-  const freqText = (h) => h.freq.kind === "weekly" ? `${h.freq.times}× pro Woche`
+  const freqText = (h) => isTrack(h) ? (h.method.goal ? `Tracken · Ziel ${h.method.goal}× pro Woche` : "Tracken · ohne Ziel") : isTobi(h) ? "Tobi-Methode" : h.freq.kind === "weekly" ? `${h.freq.times}× pro Woche`
     : h.freq.days.length === 7 ? "Täglich" : h.freq.days.slice().sort().map((x) => DOW[x - 1]).join(", ");
   function periodText(h) {
+    const t0 = todayKey();
+    if (h.start > t0) return h.start === addDays(t0, 1) ? "startet morgen" : `startet am ${F_DS.format(dateOf(h.start))}`;
     if (!h.duration) return `seit ${F_DS.format(dateOf(h.start))}`;
     if (finished(h)) return `${h.duration} Tage · abgeschlossen`;
     return `Tag ${daysBetween(h.start, todayKey()) + 1} von ${h.duration}`;
   }
   const dueToday = (h) => {
     const t = todayKey();
-    if (finished(h) || !active(h, t)) return false;
+    if (finished(h) || !active(h, t) || isTrack(h)) return false;
     if (h.freq.kind === "days") return sched(h, t);
     return weekCount(h, weekStart(t)) < h.freq.times || isDone(h, t);
   };
@@ -566,8 +727,113 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     x: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     check: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     lock: '<svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    pin: '<svg class="ico" viewBox="0 0 24 24"><path d="M9 3.5h6l-1 6.5 4 3H6l4-3z"/><path d="M12 13v7.5"/></svg>',
+    shield: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg>',
     flame: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.2 0-3.4-2.4-5.4-3.6-7.8-.6 1.8-1.6 2.8-2.6 3.2C12.6 7 11.4 4.5 9 3c.2 3.2-3.5 5.6-3.5 11.1C5.5 18.2 8.1 21 12 21z"/></svg>',
   };
+  // Tagesring: zeichnet vom letzten Stand zum neuen, damit der Fortschritt sichtbar wächst (Umfang 100 bei r = 15.915)
+  const ringHtml = (n, total) => {
+    const to = total ? n / total : 0;
+    const from = ui.ringPrev == null ? to : ui.ringPrev;
+    ui.ringNext = to;
+    return `<span class="ring${to >= 1 && from >= 1 ? " full" : ""}" role="img" aria-label="${n} von ${total} erledigt"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="ring-bg" cx="20" cy="20" r="15.915"/><circle class="ring-prog" cx="20" cy="20" r="15.915" style="stroke-dashoffset:${(100 - from * 100).toFixed(1)}" data-to="${(100 - to * 100).toFixed(1)}"/></svg>${I.check}</span>`;
+  };
+  const jokerHtml = (e) => {
+    if (e.tobi) {
+      if (e.tobi.phase < 2) return "";
+      return `<span class="joker${e.bank ? "" : " zero"}">${I.shield}${e.bank} ${e.tobi.phase === 2 ? "Joker" : "Saver"}</span>`;
+    }
+    if (!e.jk) return "";
+    const next = e.bank >= e.jk.max ? "Vorrat voll" : `nächster in ${e.jk.every - e.prog}`;
+    return `<span class="joker${e.bank ? "" : " zero"}">${I.shield}${e.bank} Joker · ${next}</span>`;
+  };
+  function heatHtml(h, e) {
+    const t = todayKey(), s0 = addDays(weekStart(t), -21), daysKind = h.freq.kind === "days" && !isTrack(h);
+    return `<div class="heat" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => {
+      const k = addDays(s0, i); let c;
+      if (k > t) c = "x";
+      else if (isDone(h, k)) c = "d";
+      else if (!active(h, k) || (daysKind && !sched(h, k))) c = "n";
+      else if (e.marks[k] === "joker") c = "j";
+      else if (e.marks[k] === "free") c = "f";
+      else if (k === t) c = "t";
+      else if (e.marks[k] === "missed" || daysKind) c = "m";
+      else c = "o";
+      return `<i class="${c}"></i>`;
+    }).join("")}</div>`;
+  }
+  function trackBars(h) {
+    const w = trackWeeks(h), g = h.method.goal, cur = weekStart(todayKey());
+    const max = Math.max(g || 0, 3, ...w.filter(Boolean).map((x) => x.n));
+    return `<div class="tbars" aria-hidden="true">${w.map((x) => x
+      ? `<span class="tb${g && x.n >= g ? " ok" : ""}${x.ws === cur ? " cur" : ""}"><i style="height:${Math.max(4, x.n / max * 100)}%"></i></span>`
+      : `<span class="tb"></span>`).join("")}${g ? `<b class="goal" style="bottom:${g / max * 100}%"></b>` : ""}</div>`;
+  }
+  function trackStatsHtml(h, ws) {
+    const wc = weekCount(h, ws), g = h.method.goal;
+    return `<div class="hc-stats"><span>Woche <b>${wc}${g ? `/${g}` : "×"}</b>${g && wc >= g ? " · Ziel erreicht" : ""}</span><span>Ø <b>${num(trackAvg(h))}</b> pro Woche</span></div>
+      ${trackBars(h)}<span class="phase-note">Letzte 8 Wochen${g ? ", gestrichelt dein Wochenziel" : ""}. Keine Serie, keine Quote.</span>`;
+  }
+  function pinCard(h) {
+    const e = evalH(h), t = todayKey(), side = [];
+    let big, sub, flame = true;
+    if (h.start > t) { big = "–"; sub = periodText(h); flame = false; }
+    else if (isTrack(h)) {
+      const wc = weekCount(h, weekStart(t)), g = h.method.goal; flame = false;
+      big = g ? `${wc}<small>/${g}</small>` : String(wc);
+      sub = g && wc >= g ? "diese Woche · Ziel erreicht" : "diese Woche";
+      side.push(`Ø ${num(trackAvg(h))} pro Woche`);
+    } else {
+      big = String(e.n);
+      sub = e.tobi ? `${e.unit} · ${phaseShort(e)}` : `${e.unit} in Folge`;
+      if (!e.tobi && e.best) side.push(e.best > e.n ? `Rekord ${e.best}` : "Das ist dein Rekord");
+      if (e.tobi && e.tobi.perfect) side.push(`${e.tobi.perfect} perfekte ${e.tobi.perfect === 1 ? "Woche" : "Wochen"}`);
+      const q = quote(h); if (q.pct != null) side.push(`Quote ${q.pct} %`);
+      if (e.jk || (e.tobi && e.tobi.phase > 1)) side.push(`${e.bank} ${e.tobi && e.tobi.phase === 3 ? "Saver" : "Joker"}`);
+    }
+    return `<article class="pcard">
+      <div class="pc-top"><div><div class="pc-name">${esc(h.name)}</div><div class="pc-meta">${esc(freqText(h))}</div></div>
+        <button class="icon-btn sm plain pin-btn" data-act="pin" data-id="${h.id}" aria-pressed="true" aria-label="${esc(h.name)} lösen">${I.pin}</button></div>
+      <div class="pc-main"><div class="pc-big">${flame ? I.flame : ""}<b>${big}</b><span>${esc(sub)}</span></div>
+        ${side.length ? `<div class="pc-side">${side.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}</div>
+      ${isTrack(h) ? trackBars(h) : heatHtml(h, e)}
+      <span class="phase-note">${isTrack(h) ? "Letzte 8 Wochen" : "Letzte 4 Wochen"}</span>
+    </article>`;
+  }
+  function historyHtml(h) {
+    const list = ((h && h.history) || []).slice().reverse();
+    return `<h2 class="group">Änderungsprotokoll</h2>${list.length
+      ? `<ol class="hist">${list.map((x) => `<li><time>${esc(F_DS.format(new Date(x.ts)))} · ${fmtTime(x.ts)}</time><span>${esc(x.text)}</span></li>`).join("")}</ol>`
+      : `<div class="empty">Ab jetzt steht hier jede Änderung an diesem Habit, auch nachträglich gesetzte oder entfernte Haken.</div>`}`;
+  }
+  function phaseHtml(h, e) {
+    const p = e.tobi; if (!p) return "";
+    const c = p.cfg, t = todayKey();
+    if (p.phase === 1) return `<div class="phase"><div class="phase-top"><b>Phase 1 · Fundament</b><span>Tag ${p.days} von ${c.base}</span></div>
+      <div class="pbar"><i style="width:${Math.min(100, p.days / c.base * 100)}%"></i></div>
+      <span class="phase-note">Jeden Tag schaffen. Ein verpasster Tag startet die Phase neu.</span></div>`;
+    if (p.phase === 2) return `<div class="phase"><div class="phase-top"><b>Phase 2 · Aufbau</b><span>Tag ${p.days} von ${c.build}</span></div>
+      <div class="pbar"><i style="width:${Math.min(100, p.days / c.build * 100)}%"></i></div>
+      <span class="phase-note">${p.bjLeft} von ${c.bj} Jokern übrig. Ein verpasster Tag ohne Joker startet wieder bei Phase 1.</span></div>`;
+    const ws = weekStart(t), cw = p.curWeek;
+    const cells = Array.from({ length: 7 }, (_, i) => {
+      const k = addDays(ws, i);
+      if (!p.p3start || k < p.p3start) return `<i class="x"></i>`;
+      if (isDone(h, k)) return `<i class="d"></i>`;
+      if (k === t) return `<i class="t"></i>`;
+      if (k > t) return `<i></i>`;
+      return `<i class="${e.marks[k] === "free" ? "f" : "m"}"></i>`;
+    }).join("");
+    let note;
+    if (!cw) note = "Die Wochenphase beginnt morgen. Ab dann zählt die Serie in Wochen.";
+    else if (cw.miss === 0) note = c.free ? `Freier Tag noch verfügbar. Schaffst du alle 7 Tage, zählt die Woche doppelt für den nächsten Saver.` : "Diese Woche zählt jeder Tag.";
+    else if (cw.miss <= c.free) note = "Freier Tag genutzt. Ab jetzt zählt jeder Tag.";
+    else note = p.savers ? "Mehr verpasst als erlaubt. Am Sonntag fängt ein Streak-Saver die Woche ab." : "Mehr verpasst als erlaubt. Ohne Saver endet die Serie am Sonntag.";
+    const toNext = c.sm != null && p.savers >= c.sm ? "Saver-Vorrat voll" : `nächster Saver in ${c.se - p.sprog} ${c.se - p.sprog === 1 ? "Woche" : "Wochen"}`;
+    return `<div class="phase"><div class="phase-top"><b>Phase 3 · Wochen</b><span>${toNext}</span></div>
+      <div class="wbar" aria-hidden="true">${cells}</div>
+      <span class="phase-note">${note}${p.perfect ? ` Perfekte Wochen bisher: ${p.perfect}.` : ""}</span></div>`;
+  }
   const streakHtml = (h) => { const s = streak(h); return `<span class="streak${s.n ? "" : " zero"}">${I.flame}${s.n} ${s.unit}</span>`; };
   const confirmBox = (key, text, okAct, okLabel, id, calm) => ui.confirm === key ? `
     <div class="confirm${calm ? " calm" : ""}" role="alert"><p>${text}</p>
@@ -580,6 +846,9 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     const t = todayKey();
     const due = db.habits.filter(dueToday);
     const doneN = due.filter((h) => isDone(h, t)).length;
+    const allDone = due.length > 0 && doneN === due.length;
+    const pinned = db.habits.filter((h) => h.pinned);
+    const trk = db.habits.filter((h) => isTrack(h) && !finished(h) && active(h, t));
     const recent = db.entries.slice().sort((a, b) => b.ts - a.ts).slice(0, 3);
     const ws = weekStart(t);
     const wkEntries = db.entries.filter((e) => keyOf(new Date(e.ts)) >= ws).length;
@@ -589,15 +858,21 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     return `<section class="view">
       <div class="hello"><p class="eyebrow">${esc(F_LONG.format(dateOf(t)))}</p><h1 class="page-h">${esc(F_DM.format(dateOf(t)))}</h1></div>
       ${hasExamples() ? `<div class="banner"><span>Du siehst Beispieldaten, damit du die App ausprobieren kannst.</span><button class="btn-sec" data-act="remove-examples">Beispiele entfernen</button></div>` : ""}
-      <div class="panel">
-        <div class="sec-head"><h2 class="group">Heute abhaken</h2>${due.length ? `<span class="muted small">${doneN} von ${due.length}</span>` : ""}</div>
+      ${pinned.length ? `<section class="pins" aria-label="Angepinnt">${pinned.map(pinCard).join("")}</section>` : ""}
+      <div class="panel${allDone ? " all-done" : ""}${allDone && ui.celebrate ? " celebrate" : ""}">
+        ${due.length ? `<div class="today-head">${ringHtml(doneN, due.length)}<div><h2 class="group">${allDone ? "Alles erledigt für heute" : "Heute abhaken"}</h2><span class="muted small">${allDone ? `Alle ${due.length} ${due.length === 1 ? "Habit" : "Habits"} abgehakt` : `${doneN} von ${due.length} erledigt`}</span></div></div>` : `<div class="sec-head"><h2 class="group">Heute abhaken</h2></div>`}
         ${due.length ? due.map((h) => `<div class="hrow">
-            <button class="tick" data-act="toggle-day" data-id="${h.id}" data-day="${t}" aria-pressed="${isDone(h, t)}" aria-label="${esc(h.name)} heute erledigt">${I.check}</button>
-            <div><div class="hn">${esc(h.name)}</div><div class="hs">${esc(freqText(h))}${h.freq.kind === "weekly" ? ` · diese Woche ${weekCount(h, ws)}/${h.freq.times}` : ""}</div></div>
+            <button class="tick${ui.pop === h.id + "|" + t ? " pop" : ""}" data-act="toggle-day" data-id="${h.id}" data-day="${t}" aria-pressed="${isDone(h, t)}" aria-label="${esc(h.name)} heute erledigt">${I.check}</button>
+            <div><div class="hn">${esc(h.name)}</div><div class="hs">${esc(freqText(h))}${isTobi(h) ? " · " + esc(phaseShort(evalH(h))) : ""}${h.freq.kind === "weekly" ? ` · diese Woche ${weekCount(h, ws)}/${h.freq.times}` : ""}</div></div>
             ${streakHtml(h)}
           </div>`).join("")
         : `<p class="muted small" style="margin:0">Heute ist kein Habit fällig.${db.habits.length ? "" : " Lege im Tab Habits dein erstes an."}</p>`}
       </div>
+      ${trk.length ? `<div class="panel"><div class="sec-head"><h2 class="group">Tracken</h2><span class="muted small">ohne Serie</span></div>${trk.map((h) => {
+        const wc = weekCount(h, ws), g = h.method.goal;
+        return `<div class="hrow"><button class="tick${ui.pop === h.id + "|" + t ? " pop" : ""}" data-act="toggle-day" data-id="${h.id}" data-day="${t}" aria-pressed="${isDone(h, t)}" aria-label="${esc(h.name)} heute gemacht">${I.check}</button>
+          <div><div class="hn">${esc(h.name)}</div><div class="hs">Diese Woche ${wc}${g ? ` von ${g}` : "×"}${g && wc >= g ? " · Ziel erreicht" : ""}</div></div></div>`;
+      }).join("")}</div>` : ""}
       <div class="panel">
         <h2 class="group" style="margin:0">Eintrag schreiben</h2>
         ${db.templates.length ? `<div class="quick">${db.templates.map((tp) => `<button class="btn-sec" data-act="fill" data-id="${tp.id}"><span>${esc(tp.name)}</span>${I.next}</button>`).join("")}</div>`
@@ -613,12 +888,14 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
   }
 
   // ---------- JOURNAL ----------
+  function tplName(e) { const tp = db.templates.find((x) => x.id === e.templateId); return tp ? tp.name : e.templateName; }
+  function curQ(tplId, blockId) { const tp = db.templates.find((x) => x.id === tplId); const b = tp && tp.blocks.find((x) => x.id === blockId); return b ? b.q : null; }
   function entryRow(e) {
     const k = keyOf(new Date(e.ts));
     const scales = e.items.filter((x) => x.type === "scale" && x.value != null).slice(0, 4);
     const text = e.items.find((x) => x.type === "text" && x.value);
     return `<button class="erow" data-act="open-entry" data-id="${e.id}">
-      <span class="en">${esc(e.templateName)}</span><span class="et">${esc(dayLabel(k))} · ${fmtTime(e.ts)}</span>
+      <span class="en">${esc(tplName(e))}</span><span class="et">${esc(dayLabel(k))} · ${fmtTime(e.ts)}</span>
       <span class="ep">${scales.map((s) => `<span class="pill" title="${esc(s.q)}">${s.value}</span>`).join("")}<span class="ex">${text ? esc(text.value) : ""}</span></span>
     </button>`;
   }
@@ -633,14 +910,14 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     const tplCards = db.templates.map((tp) => `<li class="tcard">
         <div class="tc-top"><div><div class="tc-name">${esc(tp.name)}</div>
           <div class="tc-meta">${tp.blocks.length} ${tp.blocks.length === 1 ? "Baustein" : "Bausteine"} · ${counts[tp.id] || 0} ${counts[tp.id] === 1 ? "Eintrag" : "Einträge"}</div></div>
-          <button class="icon-btn" data-act="ask" data-key="tpl:${tp.id}" aria-expanded="${ui.confirm === "tpl:" + tp.id}" aria-label="Vorlage ${esc(tp.name)} löschen">${I.trash}</button></div>
+          <span class="hc-btns"><button class="icon-btn plain" data-act="edit-template" data-id="${tp.id}" aria-label="Vorlage ${esc(tp.name)} bearbeiten">${I.edit}</button><button class="icon-btn" data-act="ask" data-key="tpl:${tp.id}" aria-expanded="${ui.confirm === "tpl:" + tp.id}" aria-label="Vorlage ${esc(tp.name)} löschen">${I.trash}</button></span></div>
         <ul class="qlist">${tp.blocks.map((b) => `<li><span class="tbadge">${TYPES[b.type]}</span><span>${esc(b.q)}</span></li>`).join("")}</ul>
         <button class="btn-sec primary" data-act="fill" data-id="${tp.id}">Ausfüllen</button>
         ${confirmBox("tpl:" + tp.id, "Vorlage löschen? Bereits geschriebene Einträge bleiben erhalten.", "del-tpl", "Löschen", tp.id)}
       </li>`).join("");
 
     const tplsInEntries = [];
-    db.entries.forEach((e) => { if (!tplsInEntries.some((x) => x.id === e.templateId)) tplsInEntries.push({ id: e.templateId, name: e.templateName }); });
+    db.entries.forEach((e) => { if (!tplsInEntries.some((x) => x.id === e.templateId)) tplsInEntries.push({ id: e.templateId, name: tplName(e) }); });
     if (j.filter !== "all" && !tplsInEntries.some((x) => x.id === j.filter)) j.filter = "all";
     const list = db.entries.filter((e) => j.filter === "all" || e.templateId === j.filter).sort((a, b) => b.ts - a.ts);
     const groups = [];
@@ -705,9 +982,11 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     const n = ed.blocks.length;
     return `<section class="view">
       <button class="back-btn" data-act="leave-editor">${I.back}Journal</button>
-      ${confirmBox("leave-editor", "Vorlage verwerfen? Deine Eingaben gehen verloren.", "discard-editor", "Verwerfen")}
-      <h1 class="page-h">Neue Vorlage</h1>
-      <div class="notice">${I.lock}<span>In dieser Version lässt sich eine Vorlage nach dem Speichern nicht mehr ändern. Prüfe Fragen, Antworttypen und Reihenfolge, bevor du speicherst.</span></div>
+      ${confirmBox("leave-editor", ed.editId ? "Änderungen verwerfen?" : "Vorlage verwerfen? Deine Eingaben gehen verloren.", "discard-editor", "Verwerfen")}
+      <h1 class="page-h">${ed.editId ? "Vorlage bearbeiten" : "Neue Vorlage"}</h1>
+      <div class="notice">${I.edit}<span>${ed.editId
+        ? "Gespeicherte Einträge bleiben, wie sie sind. Neue oder geänderte Fragen gelten ab dem nächsten Eintrag. Eine umformulierte Frage läuft in der Statistik weiter. Der Antworttyp bestehender Fragen bleibt fest, damit die Verläufe stimmen."
+        : "Du kannst die Vorlage später bearbeiten. Der Antworttyp einer Frage bleibt dann fest, damit Statistiken stimmen."}</span></div>
       <div class="field"><label class="lbl" for="tpl-name">Name</label>
         <input class="txt big" id="tpl-name" data-bind="tpl-name" value="${esc(ed.name)}" placeholder="z. B. Abendreflexion" maxlength="60" autocomplete="off"></div>
       <div class="sec-head"><h2 class="group">Bausteine</h2><span class="muted small">${n}</span></div>
@@ -715,7 +994,7 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
           <div class="blk-top"><span class="idx">${i + 1}</span>
             <input class="txt" id="q-${b.id}" data-bind="q" data-id="${b.id}" value="${esc(b.q)}" placeholder="Frage eingeben" maxlength="140" autocomplete="off"></div>
           <div class="blk-bot">
-            <div class="seg" role="radiogroup" aria-label="Antworttyp">${Object.keys(TYPES).map((ty) => `<button role="radio" aria-checked="${b.type === ty}" data-act="blk-type" data-id="${b.id}" data-v="${ty}">${TYPES[ty]}</button>`).join("")}</div>
+            ${b.locked ? `<span class="locked-type">${I.lock}${TYPES[b.type]}</span>` : `<div class="seg" role="radiogroup" aria-label="Antworttyp">${Object.keys(TYPES).map((ty) => `<button role="radio" aria-checked="${b.type === ty}" data-act="blk-type" data-id="${b.id}" data-v="${ty}">${TYPES[ty]}</button>`).join("")}</div>`}
             <button class="icon-btn sm plain" data-act="blk-move" data-id="${b.id}" data-d="-1" aria-label="Nach oben"${i === 0 ? " disabled" : ""}>${I.up}</button>
             <button class="icon-btn sm plain" data-act="blk-move" data-id="${b.id}" data-d="1" aria-label="Nach unten"${i === n - 1 ? " disabled" : ""}>${I.down}</button>
             <button class="icon-btn sm" data-act="blk-del" data-id="${b.id}" aria-label="Baustein entfernen">${I.x}</button>
@@ -723,7 +1002,7 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
       <div class="field"><span class="lbl">Baustein hinzufügen</span>
         <div class="add-row">${Object.keys(TYPES).map((ty) => `<button class="btn-sec" data-act="add-block" data-v="${ty}">${I.plus}${TYPES[ty]}</button>`).join("")}</div></div>
       ${ui.edErr ? `<p class="err">${esc(ui.edErr)}</p>` : ""}
-      ${ui.confirm === "save-tpl" ? confirmBox("save-tpl", `„${esc(ed.name.trim())}“ mit ${n} ${n === 1 ? "Baustein" : "Bausteinen"} fest speichern? Danach sind keine Änderungen mehr möglich.`, "save-tpl-final", "Fest speichern", null, true)
+      ${ui.confirm === "save-tpl" ? confirmBox("save-tpl", ed.editId ? `Änderungen an „${esc(ed.name.trim())}“ speichern? Bisherige Einträge bleiben unverändert.` : `„${esc(ed.name.trim())}“ mit ${n} ${n === 1 ? "Baustein" : "Bausteinen"} speichern?`, "save-tpl-final", "Speichern", null, true)
         : `<button class="btn-big primary" data-act="save-tpl">Vorlage speichern</button>`}
     </section>`;
   }
@@ -736,25 +1015,28 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     const ws = addDays(weekStart(t), 7 * ui.habits.week);
     const earliest = db.habits.reduce((m, h) => (h.start < m ? h.start : m), t);
     const canBack = ws > weekStart(earliest);
-    const run = db.habits.filter((h) => !finished(h));
+    const run = db.habits.filter((h) => !finished(h) && !isTrack(h));
+    const trackers = db.habits.filter((h) => !finished(h) && isTrack(h));
     const fin = db.habits.filter(finished);
     const card = (h) => {
-      const q = quote(h);
+      const q = quote(h), ev = evalH(h);
       const cells = Array.from({ length: 7 }, (_, i) => {
         const k = addDays(ws, i);
         const can = k <= t && active(h, k) && (h.freq.kind === "weekly" || sched(h, k));
         const done = isDone(h, k);
-        const missed = !done && h.freq.kind === "days" && sched(h, k) && k < t;
-        const cls = ["day", done ? "is-done" : missed ? "is-missed" : sched(h, k) ? (h.freq.kind === "days" ? "is-open" : "is-free") : "", k === t ? "is-today" : ""].join(" ");
-        return `<button class="${cls}" data-act="toggle-day" data-id="${h.id}" data-day="${k}" aria-pressed="${done}" aria-label="${esc(F_SHORT.format(dateOf(k)))}${missed ? ", verpasst" : ""}"${can ? "" : " disabled"}>${DOW[i]}<b>${dateOf(k).getDate()}</b></button>`;
+        const mk = ev.marks[k];
+        const missed = mk === "missed" || (!done && !mk && h.freq.kind === "days" && sched(h, k) && k < t);
+        const cls = ["day", done ? "is-done" : mk === "joker" ? "is-joker" : mk === "free" ? "is-freeday" : missed ? "is-missed" : sched(h, k) ? (h.freq.kind === "days" ? "is-open" : "is-free") : "", k === t ? "is-today" : "", ui.pop === h.id + "|" + k ? "pop" : ""].join(" ");
+        return `<button class="${cls}" data-act="toggle-day" data-id="${h.id}" data-day="${k}" aria-pressed="${done}" aria-label="${esc(F_SHORT.format(dateOf(k)))}${missed ? ", verpasst" : mk === "joker" ? ", Joker" : mk === "free" ? ", freier Tag" : ""}"${can ? "" : " disabled"}>${DOW[i]}<b>${dateOf(k).getDate()}</b></button>`;
       }).join("");
       return `<li class="hcard${finished(h) ? " is-fin" : ""}">
         <div class="hc-top"><div><div class="hc-name">${esc(h.name)}</div><div class="hc-meta">${esc(freqText(h))} · ${esc(periodText(h))}</div></div>
-          <span class="hc-btns"><button class="icon-btn plain" data-act="edit-habit" data-id="${h.id}" aria-label="Habit ${esc(h.name)} bearbeiten">${I.edit}</button><button class="icon-btn" data-act="ask" data-key="habit:${h.id}" aria-expanded="${ui.confirm === "habit:" + h.id}" aria-label="Habit ${esc(h.name)} löschen">${I.trash}</button></span></div>
+          <span class="hc-btns"><button class="icon-btn plain pin-btn" data-act="pin" data-id="${h.id}" aria-pressed="${!!h.pinned}" aria-label="Habit ${esc(h.name)} ${h.pinned ? "lösen" : "anpinnen"}">${I.pin}</button><button class="icon-btn plain" data-act="edit-habit" data-id="${h.id}" aria-label="Habit ${esc(h.name)} bearbeiten">${I.edit}</button><button class="icon-btn" data-act="ask" data-key="habit:${h.id}" aria-expanded="${ui.confirm === "habit:" + h.id}" aria-label="Habit ${esc(h.name)} löschen">${I.trash}</button></span></div>
         <div class="week">${cells}</div>
-        <div class="hc-stats">${streakHtml(h)}
+        ${isTrack(h) ? trackStatsHtml(h, ws) : `        ${phaseHtml(h, ev)}
+        <div class="hc-stats">${streakHtml(h)}${jokerHtml(ev)}${h.freq.kind === "weekly" && ev.weekMarks[ws] === "joker" ? `<span class="joker">Joker eingesetzt</span>` : ""}
           <span>Quote <b>${q.pct == null ? "–" : q.pct + " %"}</b></span>
-          ${h.freq.kind === "weekly" ? `<span>Woche <b>${weekCount(h, ws)}/${h.freq.times}</b></span>` : ""}</div>
+          ${h.freq.kind === "weekly" ? `<span>Woche <b>${weekCount(h, ws)}/${h.freq.times}</b></span>` : ""}</div>`}
         ${confirmBox("habit:" + h.id, "Habit samt Verlauf löschen?", "del-habit", "Löschen", h.id)}
       </li>`;
     };
@@ -765,14 +1047,36 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
           <div class="wk">KW ${isoWeek(ws)}${ui.habits.week === 0 ? " · diese Woche" : ""}<small>${esc(F_DS.format(dateOf(ws)))} – ${esc(F_DS.format(dateOf(addDays(ws, 6))))}</small></div>
           <button class="icon-btn plain" data-act="week" data-d="1" aria-label="Nächste Woche"${ui.habits.week < 0 ? "" : " disabled"}>${I.next}</button>
         </div>
-        <div class="legend" aria-hidden="true"><span><i class="lg-done"></i>erledigt</span><span><i class="lg-open"></i>offen</span><span><i class="lg-miss"></i>verpasst</span></div>
+        <div class="legend" aria-hidden="true"><span><i class="lg-done"></i>erledigt</span><span><i class="lg-open"></i>offen</span><span><i class="lg-miss"></i>verpasst</span><span><i class="lg-joker"></i>Joker</span>${db.habits.some(isTobi) ? `<span><i class="lg-freeday"></i>freier Tag</span>` : ""}</div>
         <ul class="cards">${run.map(card).join("")}</ul>
-        ${run.length ? "" : `<div class="empty">Keine laufenden Habits.</div>`}
+        ${run.length || trackers.length ? "" : `<div class="empty">Keine laufenden Habits.</div>`}
+        ${trackers.length ? `<h2 class="group">Tracken</h2><ul class="cards">${trackers.map(card).join("")}</ul>` : ""}
         ${fin.length ? `<h2 class="group">Abgeschlossen</h2><ul class="cards">${fin.map(card).join("")}</ul>` : ""}`
       : `<div class="empty">Ein Habit ist etwas, das du regelmäßig abhakst: an festen Wochentagen oder eine bestimmte Anzahl pro Woche, unbegrenzt oder für einen festen Zeitraum.</div>`}
     </section>`;
   }
 
+  const stepRow = (label, key, val, min, max) => `<div class="opt-row"><span>${label}</span><div class="stepper">
+      <button data-act="hf-step" data-k="${key}" data-d="-1" data-min="${min}" data-max="${max}" aria-label="${esc(label)}: weniger"${val <= min ? " disabled" : ""}>−</button><output>${val}</output>
+      <button data-act="hf-step" data-k="${key}" data-d="1" data-min="${min}" data-max="${max}" aria-label="${esc(label)}: mehr"${val >= max ? " disabled" : ""}>+</button></div></div>`;
+  function tobiFormHtml(f) {
+    const tb = f.tb;
+    const free = tb.free === 0 ? "kein freier Tag" : tb.free === 1 ? "ein freier Tag" : `${tb.free} freie Tage`;
+    return `<ol class="rules">
+        <li><b>Fundament:</b> die ersten ${tb.base} Tage jeden Tag. Ein verpasster Tag startet neu.</li>
+        <li><b>Aufbau:</b> bis Tag ${tb.build} täglich, mit ${tb.bj} Joker für verpasste Tage.</li>
+        <li><b>Wochen:</b> danach zählt die Serie in Wochen, ${free} pro Woche. Alle ${tb.se} erfüllten Wochen gibt es einen Streak-Saver${tb.sm == null ? ", ohne Obergrenze" : ` (höchstens ${tb.sm})`}. Perfekte Wochen zählen doppelt.</li>
+      </ol>
+      ${stepRow("Fundament (Tage)", "tb.base", tb.base, 3, 21)}
+      ${stepRow("Aufbau bis Tag", "tb.build", tb.build, tb.base + 1, 90)}
+      ${stepRow("Joker im Aufbau", "tb.bj", tb.bj, 0, 5)}
+      ${stepRow("Freie Tage pro Woche", "tb.free", tb.free, 0, 2)}
+      ${stepRow("Saver nach … Wochen", "tb.se", tb.se, 2, 12)}
+      <div class="opt-row"><span>Saver-Vorrat</span><div class="seg seg-sm" role="radiogroup" aria-label="Saver-Vorrat">
+        <button role="radio" aria-checked="${tb.sm == null}" data-act="hf-smcap" data-v="0">Unbegrenzt</button>
+        <button role="radio" aria-checked="${tb.sm != null}" data-act="hf-smcap" data-v="1">Begrenzt</button></div></div>
+      ${tb.sm != null ? stepRow("Saver höchstens", "tb.sm", tb.sm, 1, 10) : ""}`;
+  }
   function vHabitForm() {
     const f = ui.hform;
     return `<section class="view">
@@ -782,6 +1086,26 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
       <div class="field"><label class="lbl" for="hb-name">Name</label>
         <input class="txt big" id="hb-name" data-bind="hb-name" value="${esc(f.name)}" placeholder="z. B. 20 Minuten lesen" maxlength="60" autocomplete="off"></div>
       <div class="panel">
+        <span class="lbl">Methode</span>
+        <div class="seg" role="radiogroup" aria-label="Methode">
+          <button role="radio" aria-checked="${f.mode !== "tobi"}" data-act="hf-mode" data-v="custom">Eigene Regeln</button>
+          <button role="radio" aria-checked="${f.mode === "tobi"}" data-act="hf-mode" data-v="tobi">Tobi-Methode</button>
+          <button role="radio" aria-checked="${f.mode === "track"}" data-act="hf-mode" data-v="track">Nur tracken</button>
+        </div>
+        ${f.mode === "tobi" ? tobiFormHtml(f) : f.mode === "track"
+          ? `<span class="muted small">Ohne Serie und ohne Druck: Du hakst ab, wenn du es gemacht hast, und siehst, wie oft pro Woche.</span>`
+          : `<span class="muted small">Du legst selbst fest, wie oft das Habit fällig ist, und kannst Streak-Joker dazunehmen.</span>`}
+      </div>
+      ${f.mode === "track" ? `<div class="panel">
+        <span class="lbl">Wochenziel</span>
+        <div class="seg" role="radiogroup" aria-label="Wochenziel">
+          <button role="radio" aria-checked="${!f.trackOn}" data-act="hf-track" data-v="0">Ohne Ziel</button>
+          <button role="radio" aria-checked="${f.trackOn}" data-act="hf-track" data-v="1">Mit Ziel</button>
+        </div>
+        ${f.trackOn ? stepRow("Mal pro Woche", "trackGoal", f.trackGoal, 1, 7) : ""}
+        <span class="muted small">Das Ziel ist nur eine Orientierung. Verpasste Wochen werden nicht rot und nichts wird zurückgesetzt.</span>
+      </div>` : ""}
+      ${f.mode !== "custom" ? "" : `<div class="panel">
         <span class="lbl">Wie oft?</span>
         <div class="seg" role="radiogroup" aria-label="Frequenz">
           <button role="radio" aria-checked="${f.kind === "weekly"}" data-act="hf-kind" data-v="weekly">X-mal pro Woche</button>
@@ -792,19 +1116,34 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
         : `<div class="daypick" role="group" aria-label="Wochentage">${DOW.map((d, i) => `<button data-act="hf-day" data-v="${i + 1}" aria-pressed="${f.days.includes(i + 1)}">${d}</button>`).join("")}</div>`}
       </div>
       <div class="panel">
+        <span class="lbl">Streak-Joker</span>
+        <div class="seg" role="radiogroup" aria-label="Streak-Joker">
+          <button role="radio" aria-checked="${!f.jk}" data-act="hf-jk" data-v="0">Aus</button>
+          <button role="radio" aria-checked="${f.jk}" data-act="hf-jk" data-v="1">An</button>
+        </div>
+        ${f.jk ? stepRow(f.kind === "weekly" ? "Joker nach … erfüllten Wochen" : "Joker nach … erfüllten Tagen", "jkEvery", f.jkEvery, 2, 30)
+          + stepRow("Höchstens auf Vorrat", "jkMax", f.jkMax, 1, 5)
+          + `<span class="muted small">Verpasst du ${f.kind === "weekly" ? "eine Woche" : "einen fälligen Tag"}, springt automatisch ein Joker ein: Die Serie bleibt stehen, statt auf 0 zu fallen.</span>`
+        : `<span class="muted small">Joker verdienst du durch Durchhalten. Sie retten die Serie, wenn du mal ${f.kind === "weekly" ? "eine Woche" : "einen Tag"} verpasst.</span>`}
+      </div>`}
+      <div class="panel">
+        <span class="lbl">Start</span>
+        <div class="start-row"><input type="date" class="txt" id="hb-start" data-bind="hb-start" value="${esc(f.start)}" aria-label="Startdatum">
+          <div class="chips">${[["Heute", todayKey()], ["Morgen", addDays(todayKey(), 1)]].map(([l, k]) => `<button class="chip" data-act="hf-start" data-v="${k}" aria-pressed="${f.start === k}">${l}</button>`).join("")}</div></div>
         <span class="lbl">Zeitraum</span>
         <div class="seg" role="radiogroup" aria-label="Zeitraum">
           <button role="radio" aria-checked="${!f.limited}" data-act="hf-limited" data-v="0">Unbegrenzt</button>
           <button role="radio" aria-checked="${f.limited}" data-act="hf-limited" data-v="1">Feste Dauer</button>
         </div>
-        ${f.limited ? `<div class="opt-row"><span>${f.editId ? "Tage ab Start" : "Tage ab heute"}</span><div class="stepper">
+        ${f.limited ? `<div class="opt-row"><span>Tage ab Start</span><div class="stepper">
             <button data-act="hf-dur" data-d="-1" aria-label="Kürzer">−</button><output id="hf-dur">${f.duration}</output><button data-act="hf-dur" data-d="1" aria-label="Länger">+</button></div></div>
           <div class="chips">${[14, 21, 30, 66, 90].map((d) => `<button class="chip" data-act="hf-dur-set" data-v="${d}" aria-pressed="${f.duration === d}">${d} Tage</button>`).join("")}</div>
           <span class="muted small">Endet am ${esc(F_FULL.format(dateOf(addDays(f.start || todayKey(), f.duration - 1))))}.</span>`
-        : `<span class="muted small">${f.editId ? `Läuft seit ${esc(F_FULL.format(dateOf(f.start)))}, bis du es löschst.` : "Startet heute und läuft, bis du es löschst."}</span>`}
+        : `<span class="muted small">${f.start > todayKey() ? `Startet am ${esc(F_FULL.format(dateOf(f.start)))}` : f.start === todayKey() ? "Startet heute" : `Läuft seit ${esc(F_FULL.format(dateOf(f.start)))}`} und läuft, bis du es löschst.</span>`}
       </div>
       ${ui.hErr ? `<p class="err">${esc(ui.hErr)}</p>` : ""}
       <button class="btn-big primary" data-act="save-habit">${f.editId ? "Änderungen speichern" : "Habit anlegen"}</button>
+      ${f.editId ? historyHtml(findH(f.editId)) : ""}
     </section>`;
   }
 
@@ -819,10 +1158,10 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     db.entries.slice().sort((a, b) => a.ts - b.ts).forEach((e) => {
       e.items.forEach((it) => {
         if (it.type !== "scale") return;
-        if (!tpls.some((x) => x.id === e.templateId)) tpls.push({ id: e.templateId, name: e.templateName });
+        if (!tpls.some((x) => x.id === e.templateId)) tpls.push({ id: e.templateId, name: tplName(e) });
         const key = e.templateId + "|" + it.blockId;
-        if (!series.has(key)) series.set(key, { key, tplId: e.templateId, tpl: e.templateName, q: it.q, pts: [] });
-        const ser = series.get(key); ser.q = it.q;
+        if (!series.has(key)) series.set(key, { key, tplId: e.templateId, tpl: tplName(e), q: it.q, pts: [] });
+        const ser = series.get(key); ser.q = curQ(e.templateId, it.blockId) || it.q;
         if (it.value != null && e.ts >= from) ser.pts.push({ t: e.ts, v: it.value });
       });
     });
@@ -834,7 +1173,11 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     const x0 = s.range === "all" ? (minT === Infinity ? now - 864e5 : minT) : from;
     shown.forEach((x) => { chartData[x.key] = { pts: x.pts, x0, x1: now }; });
 
-    const habitRows = db.habits.map((h) => { const q = quote(h); return `<div class="qrow">
+    const habitRows = db.habits.map((h) => { if (isTrack(h)) { const g = h.method.goal, avg = trackAvg(h); return `<div class="qrow">
+        <div class="qr-top"><span>${esc(h.name)}</span><b>Ø ${num(avg)}</b></div>
+        ${g ? `<div class="qbar" aria-hidden="true"><i style="width:${Math.min(100, avg / g * 100)}%"></i></div>` : ""}
+        <div class="qr-sub"><span>pro Woche${g ? `, Ziel ${g}×` : ""} · ohne Serie</span></div></div>`; }
+      const q = quote(h); return `<div class="qrow">
         <div class="qr-top"><span>${esc(h.name)}</span><b>${q.pct == null ? "–" : q.pct + " %"}</b></div>
         <div class="qbar" aria-hidden="true"><i style="width:${q.pct || 0}%"></i></div>
         <div class="qr-sub"><span>${q.due ? `${q.d} von ${q.due} ${h.freq.kind === "weekly" ? "Soll-Einheiten" : "geplanten Tagen"}` : "Noch nichts fällig"}</span>${streakHtml(h)}</div>
@@ -903,6 +1246,10 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
           ${storageOk ? "" : `<p class="err">Der Speicher ist gerade nicht verfügbar, etwa im privaten Modus. Änderungen gehen beim Schließen verloren.</p>`}
           <div class="kv"><span>Vorlagen</span><span>${db.templates.length}</span><span>Einträge</span><span>${db.entries.length}</span><span>Habits</span><span>${db.habits.length}</span></div>
         </div>
+        <div class="set-row"><span class="lbl">Zum Ausprobieren</span>
+          <p>Legt drei markierte Beispiele mit Verlauf an: ein Habit mit der Tobi-Methode (schon in der Wochenphase), eines mit Streak-Jokern und einen Tracker ohne Serie. Auf dem Start-Tab entfernst du sie mit einem Tipp wieder.</p>
+          <button class="btn-sec" data-act="load-demo-habits">Beispiel-Habits anlegen</button>
+        </div>
         <div class="set-row"><span class="lbl">Sicherung</span>
           <p>Kopiert alle Daten als Text. Speichere ihn z. B. in Notizen und füge ihn hier oder in einer anderen Installation von Tagwerk wieder ein.</p>
           <div class="row-actions"><button class="btn-sec" data-act="backup-copy">Sicherung kopieren</button><button class="btn-sec" data-act="backup-open" aria-expanded="${ui.backup === "paste"}">Sicherung einfügen</button></div>
@@ -918,7 +1265,7 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
         </div>
       </div>
       <h2 class="group">Über</h2>
-      <div class="panel"><div class="kv"><span>App</span><span>Tagwerk</span><span>Version</span><span>1.0 · Offline-App</span></div>
+      <div class="panel"><div class="kv"><span>App</span><span>Tagwerk</span><span>Version</span><span>1.1 · Offline-App</span></div>
         <p class="muted small" style="margin:0">Journaling und Habits werden getrennt erfasst und in den Statistiken zusammengeführt. Export, Erinnerungen und App-Sperre folgen in späteren Versionen.</p></div>
     </section>`;
   }
@@ -933,6 +1280,15 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     document.querySelectorAll(".tabbar a").forEach((a) => { if (a.dataset.view === ui.tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     $("main").innerHTML = RENDER[ui.tab]();
     if (ui.tab === "statistiken") drawCharts();
+    const rp = document.querySelector(".ring-prog");
+    if (rp) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        rp.style.strokeDashoffset = rp.dataset.to;
+        if (Number(rp.dataset.to) <= 0) rp.closest(".ring").classList.add("full");
+      }));
+      ui.ringPrev = ui.ringNext;
+    }
+    ui.pop = null; ui.celebrate = false;
   }
   const top = () => window.scrollTo(0, 0);
   function go(tab) {
@@ -975,10 +1331,42 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
       db = normalize(JSON.parse(ui.bkText.trim())); save(); applyTheme();
       ui.backup = null; ui.bkText = ""; ui.confirm = null; render(); toast("Sicherung wiederhergestellt");
     },
+    "load-demo-habits"() {
+      const t = todayKey(), all = [1, 2, 3, 4, 5, 6, 7];
+      const T = { id: uid(), ex: true, name: "Beispiel: Tobi-Methode", createdAt: Date.now(), start: addDays(t, -120), duration: null, freq: { kind: "days", days: all }, method: { kind: "tobi", ...TOBI_DEF }, jokers: null, log: {} };
+      let p3 = null;
+      for (let i = 0; i < 120; i++) {
+        const k = addDays(T.start, i);
+        if (i === 3 || i === 15 || i === 22) continue; // Neustart im Fundament, zwei Joker im Aufbau
+        if (i <= 35) { T.log[k] = true; continue; }
+        if (!p3) p3 = weekStart(k);
+        const wi = Math.round(daysBetween(p3, weekStart(k)) / 7), dow = isoDow(k);
+        if ((wi % 3 === 1 && dow === 3) || (wi === 7 && (dow === 2 || dow === 5))) continue; // freie Tage, eine Saver-Woche
+        T.log[k] = true;
+      }
+      const J = { id: uid(), ex: true, name: "Beispiel: Täglich mit Joker", createdAt: Date.now(), start: addDays(t, -30), duration: null, freq: { kind: "days", days: all }, method: null, jokers: { every: 5, max: 2 }, log: {} };
+      for (let i = 0; i < 30; i++) if (![8, 17, 18].includes(i)) J.log[addDays(J.start, i)] = true;
+      T.pinned = true;
+      const s0 = addDays(weekStart(t), -49);
+      const S = { id: uid(), ex: true, name: "Beispiel: Sport (tracken)", createdAt: Date.now(), start: s0, duration: null, freq: { kind: "weekly", times: 2 }, method: { kind: "track", goal: 2 }, jokers: null, pinned: true, log: {} };
+      [2, 1, 3, 2, 0, 2, 1, 1].forEach((cnt, w) => [2, 4, 6].slice(0, cnt).forEach((d) => { const k = addDays(s0, w * 7 + d - 1); if (k < t) S.log[k] = true; }));
+      [T, J, S].forEach((h) => logH(h, "Angelegt als Beispiel"));
+      db.habits.push(T, J, S); save(); render(); toast("Beispiel-Habits angelegt");
+    },
     "wipe-final"() { db = { ...blank(), settings: db.settings }; save(); ui.confirm = null; ui.draft = null; ui.editor = null; render(); toast("Alle Daten gelöscht"); },
     theme(_, b) { db.settings.theme = b.dataset.v; save(); applyTheme(); render(); },
 
-    "toggle-day"(id, b) { const h = findH(id); if (!h) return; toggleDay(h, b.dataset.day); render(); },
+    "toggle-day"(id, b) {
+      const h = findH(id); if (!h) return;
+      const day = b.dataset.day, t = todayKey();
+      const allDoneNow = () => { const due = db.habits.filter(dueToday); return due.length > 0 && due.every((x) => isDone(x, t)); };
+      const before = allDoneNow(), was = isDone(h, day);
+      toggleDay(h, day);
+      if (!was && isDone(h, day)) ui.pop = h.id + "|" + day;
+      if (day !== t && isDone(h, day) !== was) { logH(h, `${F_SHORT.format(dateOf(day))}: ${isDone(h, day) ? "nachträglich abgehakt" : "Haken entfernt"}`); save(); }
+      if (day === t && !before && allDoneNow() && ui.tab === "start") ui.celebrate = true;
+      render();
+    },
 
     // journal
     "to-list"() { ui.journal.view = "list"; ui.confirm = null; render(); top(); },
@@ -986,6 +1374,11 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     "open-entry"(id) { ui.journal.view = "entry"; ui.journal.entryId = id; ui.confirm = null; if (ui.tab !== "journal") go("journal"); else { render(); top(); } },
     "del-entry"(id) { db.entries = db.entries.filter((x) => x.id !== id); save(); ui.confirm = null; ui.journal.view = "list"; render(); toast("Eintrag gelöscht"); },
     "del-tpl"(id) { db.templates = db.templates.filter((x) => x.id !== id); save(); ui.confirm = null; render(); toast("Vorlage gelöscht"); },
+    "edit-template"(id) {
+      const tp = findT(id); if (!tp) return;
+      ui.editor = { editId: tp.id, name: tp.name, blocks: tp.blocks.map((b) => ({ ...b, locked: true })) };
+      ui.edErr = ""; ui.confirm = null; ui.journal.view = "editor"; render(); top();
+    },
     "new-template"() { ui.editor = { name: "", blocks: [newBlock("scale")] }; ui.edErr = ""; ui.confirm = null; ui.journal.view = "editor"; render(); top(); },
     "add-block"(_, b) { ui.editor.blocks.push(newBlock(b.dataset.v)); ui.confirm = null; ui.edErr = ""; render(); const nb = ui.editor.blocks[ui.editor.blocks.length - 1]; const el = $("q-" + nb.id); if (el) el.focus({ preventScroll: false }); },
     "blk-type"(id, b) { const bl = ui.editor.blocks.find((x) => x.id === id); if (bl) bl.type = b.dataset.v; ui.confirm = null; render(); },
@@ -1000,8 +1393,11 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     },
     "save-tpl-final"() {
       const ed = ui.editor;
-      db.templates.push({ id: uid(), name: ed.name.trim(), createdAt: Date.now(), blocks: ed.blocks.map((b) => ({ id: b.id, q: b.q.trim(), type: b.type })) });
-      save(); ui.editor = null; ui.confirm = null; ui.journal.view = "list"; render(); top(); toast("Vorlage gespeichert");
+      const blocks = ed.blocks.map((b) => ({ id: b.id, q: b.q.trim(), type: b.type }));
+      const ex = ed.editId ? findT(ed.editId) : null;
+      if (ex) { ex.name = ed.name.trim(); ex.blocks = blocks; ex.updatedAt = Date.now(); }
+      else db.templates.push({ id: uid(), name: ed.name.trim(), createdAt: Date.now(), blocks });
+      save(); ui.editor = null; ui.confirm = null; ui.journal.view = "list"; render(); top(); toast(ex ? "Änderungen gespeichert" : "Vorlage gespeichert");
     },
     "leave-editor"() { if (editorHasData()) { ui.confirm = "leave-editor"; render(); top(); } else ACT["discard-editor"](); },
     "discard-editor"() { ui.editor = null; ui.confirm = null; ui.journal.view = "list"; render(); top(); },
@@ -1031,15 +1427,31 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
 
     // habits
     week(_, b) { ui.habits.week = Math.min(0, ui.habits.week + Number(b.dataset.d)); render(); },
-    "new-habit"() { ui.hform = { name: "", kind: "weekly", times: 3, days: [1, 3, 5], limited: false, duration: 30 }; ui.hErr = ""; ui.habits.view = "form"; render(); top(); },
+    "new-habit"() { ui.hform = { name: "", kind: "weekly", times: 3, days: [1, 3, 5], limited: false, duration: 30, mode: "custom", jk: false, jkEvery: 5, jkMax: 2, tb: { ...TOBI_DEF }, start: todayKey(), trackOn: true, trackGoal: 2 }; ui.hErr = ""; ui.habits.view = "form"; render(); top(); },
     "edit-habit"(id) {
       const h = findH(id); if (!h) return;
       ui.hform = { editId: h.id, start: h.start, name: h.name, kind: h.freq.kind,
         times: h.freq.kind === "weekly" ? h.freq.times : 3, days: h.freq.kind === "days" ? h.freq.days.slice() : [1, 3, 5],
-        limited: !!h.duration, duration: h.duration || 30 };
+        limited: !!h.duration, duration: h.duration || 30,
+        start: h.start, trackOn: isTrack(h) ? h.method.goal != null : true, trackGoal: isTrack(h) && h.method.goal ? h.method.goal : 2,
+        mode: isTobi(h) ? "tobi" : isTrack(h) ? "track" : "custom", jk: !!h.jokers, jkEvery: h.jokers ? h.jokers.every : 5, jkMax: h.jokers ? h.jokers.max : 2,
+        tb: { ...TOBI_DEF, ...(isTobi(h) ? h.method : {}) } };
+      delete ui.hform.tb.kind;
       ui.hErr = ""; ui.confirm = null; ui.habits.view = "form"; render(); top();
     },
     "cancel-habit"() { ui.hform = null; ui.habits.view = "list"; render(); top(); },
+    "hf-track"(_, b) { ui.hform.trackOn = b.dataset.v === "1"; render(); },
+    "hf-smcap"(_, b) { ui.hform.tb.sm = b.dataset.v === "1" ? 3 : null; render(); },
+    "hf-start"(_, b) { ui.hform.start = b.dataset.v; render(); },
+    pin(id) { const h = findH(id); if (!h) return; h.pinned = !h.pinned; save(); render(); toast(h.pinned ? "Oben angepinnt" : "Gelöst"); },
+    "hf-mode"(_, b) { ui.hform.mode = b.dataset.v; ui.hErr = ""; render(); },
+    "hf-jk"(_, b) { ui.hform.jk = b.dataset.v === "1"; render(); },
+    "hf-step"(_, b) {
+      const f = ui.hform, [a, c] = b.dataset.k.split("."), obj = c ? f[a] : f, key = c || a;
+      obj[key] = Math.max(Number(b.dataset.min), Math.min(Number(b.dataset.max), obj[key] + Number(b.dataset.d)));
+      if (f.tb.build <= f.tb.base) f.tb.build = f.tb.base + 1;
+      render();
+    },
     "hf-kind"(_, b) { ui.hform.kind = b.dataset.v; render(); },
     "hf-times"(_, b) { ui.hform.times = Math.max(1, Math.min(7, ui.hform.times + Number(b.dataset.d))); $("hf-times").textContent = ui.hform.times; },
     "hf-day"(_, b) { const d = Number(b.dataset.v), a = ui.hform.days; ui.hform.days = a.includes(d) ? a.filter((x) => x !== d) : [...a, d].sort(); render(); },
@@ -1048,12 +1460,27 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
     "hf-dur-set"(_, b) { ui.hform.duration = Number(b.dataset.v); render(); },
     "save-habit"() {
       const f = ui.hform;
-      ui.hErr = !f.name.trim() ? "Gib dem Habit einen Namen." : f.kind === "days" && !f.days.length ? "Wähle mindestens einen Wochentag." : "";
+      const isT = f.mode === "tobi", isTr = f.mode === "track";
+      ui.hErr = !f.name.trim() ? "Gib dem Habit einen Namen."
+        : !isT && !isTr && f.kind === "days" && !f.days.length ? "Wähle mindestens einen Wochentag."
+        : !/^\d{4}-\d\d-\d\d$/.test(f.start || "") ? "Wähle ein Startdatum." : "";
       if (ui.hErr) { render(); return; }
-      const freq = f.kind === "weekly" ? { kind: "weekly", times: f.times } : { kind: "days", days: f.days.slice().sort() };
+      const goal = isTr && f.trackOn ? f.trackGoal : null;
+      const freq = isT ? { kind: "days", days: [1, 2, 3, 4, 5, 6, 7] } : isTr ? { kind: "weekly", times: goal || 1 }
+        : f.kind === "weekly" ? { kind: "weekly", times: f.times } : { kind: "days", days: f.days.slice().sort() };
+      const method = isT ? { kind: "tobi", ...f.tb } : isTr ? { kind: "track", goal } : null;
+      const jokers = !isT && !isTr && f.jk ? { every: f.jkEvery, max: f.jkMax } : null;
       const ex = f.editId ? findH(f.editId) : null;
-      if (ex) { ex.name = f.name.trim(); ex.freq = freq; ex.duration = f.limited ? f.duration : null; }
-      else db.habits.push({ id: uid(), name: f.name.trim(), createdAt: Date.now(), start: todayKey(), duration: f.limited ? f.duration : null, freq, log: {} });
+      const before = ex ? describe(ex) : null;
+      const target = ex || { id: uid(), createdAt: Date.now(), log: {}, history: [] };
+      Object.assign(target, { name: f.name.trim(), start: f.start, duration: f.limited ? f.duration : null, freq, method, jokers });
+      if (ex) {
+        const after = describe(ex), ch = Object.keys({ ...before, ...after }).filter((k) => before[k] !== after[k]).map((k) => `${k}: ${before[k] ?? "–"} → ${after[k] ?? "–"}`);
+        if (ch.length) logH(ex, ch.join("\n"));
+      } else {
+        logH(target, "Angelegt · " + Object.entries(describe(target)).filter(([k]) => k !== "Name").map(([k, v]) => `${k}: ${v}`).join(" · "));
+        db.habits.push(target);
+      }
       save(); ui.hform = null; ui.habits.view = "list"; if (!ex) ui.habits.week = 0; render(); top(); toast(ex ? "Änderungen gespeichert" : "Habit angelegt");
     },
     "del-habit"(id) { db.habits = db.habits.filter((x) => x.id !== id); save(); ui.confirm = null; render(); toast("Habit gelöscht"); },
@@ -1092,6 +1519,7 @@ textarea.txt { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
   });
   document.addEventListener("change", (e) => {
     const t = e.target;
+    if (t.dataset && t.dataset.bind === "hb-start" && ui.hform && t.value) { ui.hform.start = t.value; render(); return; }
     if (t.dataset && t.dataset.bind === "answer-check") {
       ui.draft.answers[t.dataset.id] = t.checked;
       const lab = t.parentElement.querySelector("span"); if (lab) lab.textContent = t.checked ? "Ja" : "Nein";
